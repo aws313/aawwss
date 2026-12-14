@@ -2,14 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { Send, Instagram, Phone, Mail, MessageCircle } from 'lucide-react'
-
-const contactLinks = [
-  { label: 'انستقرام', href: 'https://instagram.com/aws_desi', icon: Instagram, external: true },
-  { label: 'واتساب', href: 'https://wa.me/9647715684737', icon: MessageCircle, external: true },
-  { label: 'اتصال', href: 'tel:+9647715684737', icon: Phone, external: false },
-  { label: 'بريد', href: 'mailto:aws44144@gmail.com', icon: Mail, external: false },
-]
+import { Send, Mail, MapPin, ArrowUpRight, Instagram, Phone } from 'lucide-react'
 
 // Social links removed (GitHub/Twitter/LinkedIn). Instagram shown under phone.
 
@@ -32,7 +25,7 @@ export function ContactSection() {
         <div 
           className="absolute w-[800px] h-[800px] rounded-full blur-[150px] opacity-20"
           style={{
-            background: 'radial-gradient(circle, oklch(0.8 0.03 85) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, oklch(0.66 0.2 258) 0%, transparent 70%)',
             top: '50%',
             left: '50%',
             transform: 'translate(-50%, -50%)',
@@ -68,8 +61,73 @@ export function ContactSection() {
             <div>
               <h3 className="text-2xl font-bold text-foreground mb-4">تواصل معي</h3>
               <p className="text-muted-foreground leading-relaxed">
-                أهتم دائمًا بمعرفة المشاريع الجديدة والأفكار الإبداعية أو فرص التعاون. أنا من بغداد، والعمل عن بُعد ممكن.
+                أهتم دائمًا بمعرفة المشاريع الجديدة والأفكار الإبداعية أو فرص التعاون.
               </p>
+            </div>
+
+            <div className="space-y-4">
+                <motion.a
+                  href="mailto:aws44144@gmail.com"
+                  className="flex items-center gap-4 p-4 rounded-xl glass-card group"
+                  whileHover={{ x: 10, boxShadow: '0 0 30px oklch(0.66 0.2 258 / 0.2)' }}
+                >
+                  <div className="w-12 h-12 rounded-lg flex items-center justify-center bg-primary/20">
+                    <Mail className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <span className="text-sm text-muted-foreground">البريد الإلكتروني</span>
+                    <p className="text-foreground group-hover:text-primary transition-colors">
+                      aws44144@gmail.com
+                    </p>
+                  </div>
+                  <ArrowUpRight className="w-5 h-5 text-muted-foreground mr-auto group-hover:text-primary transition-colors" />
+                </motion.a>
+
+              <motion.div
+                className="flex items-center gap-4 p-4 rounded-xl glass-card"
+                whileHover={{ x: 10 }}
+              >
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center bg-accent/20">
+                  <MapPin className="w-5 h-5 text-accent" />
+                </div>
+                <div>
+                  <span className="text-sm text-muted-foreground">الموقع</span>
+                  <p className="text-foreground">العراق _بغداد</p>
+                </div>
+              </motion.div>
+
+              <motion.a
+                href="tel:+9647715684737"
+                className="flex items-center gap-4 p-4 rounded-xl glass-card group"
+                whileHover={{ x: 10, boxShadow: '0 0 30px oklch(0.66 0.2 258 / 0.2)' }}
+              >
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center bg-primary/20">
+                  <Phone className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <span className="text-sm text-muted-foreground">الهاتف</span>
+                  <p className="text-foreground group-hover:text-primary transition-colors">07715684737</p>
+                </div>
+                <ArrowUpRight className="w-5 h-5 text-muted-foreground mr-auto group-hover:text-primary transition-colors" />
+              </motion.a>
+
+              {/* Instagram - formatted like phone card */}
+              <motion.a
+                href="https://instagram.com/aws_desi"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-4 p-4 rounded-xl glass-card group"
+                whileHover={{ x: 10, boxShadow: '0 0 30px oklch(0.66 0.2 258 / 0.2)' }}
+              >
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center bg-primary/20">
+                  <Instagram className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <span className="text-sm text-muted-foreground">انستقرام</span>
+                  <p className="text-foreground group-hover:text-primary transition-colors">@aws_desi</p>
+                </div>
+                <ArrowUpRight className="w-5 h-5 text-muted-foreground mr-auto group-hover:text-primary transition-colors" />
+              </motion.a>
             </div>
 
             {/* Removed generic social links (GitHub/Twitter/LinkedIn).
@@ -131,7 +189,7 @@ export function ContactSection() {
                 <motion.span
                   className="absolute inset-0"
                   style={{
-                    background: 'linear-gradient(135deg, oklch(0.8 0.03 85) 0%, oklch(0.97 0.012 85) 100%)'
+                    background: 'linear-gradient(135deg, oklch(0.66 0.2 258) 0%, oklch(0.94 0.02 255) 100%)'
                   }}
                   animate={{
                     opacity: isHovered ? 1 : 0.9
@@ -143,8 +201,8 @@ export function ContactSection() {
                   className="absolute inset-0"
                   animate={{
                     boxShadow: isHovered 
-                      ? '0 0 40px oklch(0.8 0.03 85 / 0.6), 0 0 80px oklch(0.97 0.012 85 / 0.4), inset 0 0 40px oklch(0.8 0.03 85 / 0.2)'
-                      : '0 0 20px oklch(0.8 0.03 85 / 0.3)'
+                      ? '0 0 40px oklch(0.66 0.2 258 / 0.6), 0 0 80px oklch(0.94 0.02 255 / 0.4), inset 0 0 40px oklch(0.66 0.2 258 / 0.2)'
+                      : '0 0 20px oklch(0.66 0.2 258 / 0.3)'
                   }}
                   transition={{ duration: 0.3 }}
                 />
@@ -178,30 +236,6 @@ export function ContactSection() {
             </form>
           </motion.div>
         </div>
-
-        {/* Contact dock: prominent icons at the bottom */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="mt-20 flex flex-wrap justify-center gap-5 md:gap-8"
-        >
-          {contactLinks.map((link) => (
-            <motion.a
-              key={link.label}
-              href={link.href}
-              target={link.external ? '_blank' : undefined}
-              rel={link.external ? 'noreferrer' : undefined}
-              aria-label={link.label}
-              className="depth-3d group flex flex-col items-center gap-3 w-28 md:w-32 py-6 rounded-2xl glass-card"
-            >
-              <span className="w-16 h-16 rounded-full flex items-center justify-center bg-primary text-primary-foreground transition-transform duration-500 group-hover:scale-110">
-                <link.icon className="w-7 h-7" />
-              </span>
-              <span className="text-sm text-foreground">{link.label}</span>
-            </motion.a>
-          ))}
-        </motion.div>
       </div>
     </section>
   )

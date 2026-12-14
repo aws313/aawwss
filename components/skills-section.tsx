@@ -14,12 +14,12 @@ import {
 } from 'lucide-react'
 
 const skills = [
-  { name: "هويات بصرية", level: 95, icon: Palette, color: "oklch(0.8 0.03 85)" },
-  { name: "تصميم واجهات وتجربة المستخدم", level: 90, icon: Layers, color: "oklch(0.97 0.012 85)" },
-  { name: "تصميم الحركة", level: 88, icon: MonitorPlay, color: "oklch(0.72 0.04 265)" },
-  { name: "ثلاثي الأبعاد وWebGL", level: 82, icon: Sparkles, color: "oklch(0.56 0.06 265)" },
-  { name: "تطوير الواجهة الأمامية", level: 75, icon: Code2, color: "oklch(0.8 0.03 85)" },
-  { name: "التصوير", level: 85, icon: Camera, color: "oklch(0.8 0.03 85)" },
+  { name: "هويات بصرية", level: 95, icon: Palette, color: "oklch(0.66 0.2 258)" },
+  { name: "تصميم واجهات وتجربة المستخدم", level: 90, icon: Layers, color: "oklch(0.94 0.02 255)" },
+  { name: "تصميم الحركة", level: 88, icon: MonitorPlay, color: "oklch(0.6 0.15 258)" },
+  { name: "ثلاثي الأبعاد وWebGL", level: 82, icon: Sparkles, color: "oklch(0.5 0.15 258)" },
+  { name: "تطوير الواجهة الأمامية", level: 75, icon: Code2, color: "oklch(0.66 0.2 258)" },
+  { name: "التصوير", level: 85, icon: Camera, color: "oklch(0.66 0.2 258)" },
 ]
 
 const tools = [
@@ -95,11 +95,11 @@ function RadialChart() {
   const isInView = useInView(ref, { once: true, margin: "-50px" })
   
   const data = [
-    { label: "الإبداع", value: 95, color: "oklch(0.8 0.03 85)" },
-    { label: "تقني", value: 85, color: "oklch(0.97 0.012 85)" },
-    { label: "التواصل", value: 90, color: "oklch(0.72 0.04 265)" },
-    { label: "حل المشكلات", value: 88, color: "oklch(0.56 0.06 265)" },
-    { label: "القيادة", value: 82, color: "oklch(0.8 0.03 85)" },
+    { label: "الإبداع", value: 95, color: "oklch(0.66 0.2 258)" },
+    { label: "تقني", value: 85, color: "oklch(0.94 0.02 255)" },
+    { label: "التواصل", value: 90, color: "oklch(0.6 0.15 258)" },
+    { label: "حل المشكلات", value: 88, color: "oklch(0.5 0.15 258)" },
+    { label: "القيادة", value: 82, color: "oklch(0.66 0.2 258)" },
   ]
 
   const centerX = 150
@@ -130,8 +130,8 @@ function RadialChart() {
             const radius = (d.value / 100) * maxRadius
             return `${centerX + Math.cos(angle) * radius},${centerY + Math.sin(angle) * radius}`
           }).join(' ')}
-          fill="oklch(0.8 0.03 85 / 0.2)"
-          stroke="oklch(0.8 0.03 85)"
+          fill="oklch(0.66 0.2 258 / 0.2)"
+          stroke="oklch(0.66 0.2 258)"
           strokeWidth="2"
           initial={{ opacity: 0, scale: 0 }}
           animate={isInView ? { opacity: 1, scale: 1 } : {}}
@@ -251,7 +251,7 @@ export function SkillsSection() {
                       transition={{ delay: 0.6 + i * 0.1 }}
                       whileHover={{ 
                         scale: 1.05,
-                        boxShadow: '0 0 20px oklch(0.8 0.03 85 / 0.3)'
+                        boxShadow: '0 0 20px oklch(0.66 0.2 258 / 0.3)'
                       }}
                     >
                       <Icon className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />

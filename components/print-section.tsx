@@ -8,15 +8,15 @@ import { useDragSpin } from './use-drag-spin'
 
 // Print, branding and company-profile work
 const prints = [
-  { src: '/images/print/6.webp', alt: 'بروفايل شركة الدبوس للتجارة العامة' },
-  { src: '/images/print/8.webp', alt: 'بروفايل شركة هندسة بوابة العراق' },
-  { src: '/images/print/7.webp', alt: 'بروفايل شركة سما كربلاء لشبكات الغاز' },
-  { src: '/images/print/9.webp', alt: 'مجلد أمانة بغداد دائرة الوحدات الإنتاجية' },
-  { src: '/images/print/4.webp', alt: 'بانر رول أب لشركة الدبوس' },
-  { src: '/images/print/5.webp', alt: 'بانر رول أب لجيلي بي الكوري' },
+  { src: '/images/print/1.webp', alt: 'ستاند عرض لمنتجات بوب كورن' },
   { src: '/images/print/2.webp', alt: 'ستاند عرض لمنتجات جيلي بي الكوري' },
   { src: '/images/print/3.webp', alt: 'ستاند عرض لمنتجات ياشكينو' },
-  { src: '/images/print/1.webp', alt: 'ستاند عرض لمنتجات بوب كورن' },
+  { src: '/images/print/4.webp', alt: 'بانر رول أب لشركة الدبوس' },
+  { src: '/images/print/5.webp', alt: 'بانر رول أب لجيلي بي الكوري' },
+  { src: '/images/print/6.webp', alt: 'بروفايل شركة الدبوس للتجارة العامة' },
+  { src: '/images/print/7.webp', alt: 'بروفايل شركة سما كربلاء لشبكات الغاز' },
+  { src: '/images/print/8.webp', alt: 'بروفايل شركة هندسة بوابة العراق' },
+  { src: '/images/print/9.webp', alt: 'مجلد أمانة بغداد دائرة الوحدات الإنتاجية' },
 ]
 
 export function PrintSection() {
