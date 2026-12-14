@@ -34,9 +34,9 @@ const gridStyles = `
   .identity-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: 8px;
     width: 100%;
-    max-width: 820px;
+    max-width: 340px;
     margin: 0 auto;
     perspective: 1400px;
   }
@@ -135,6 +135,41 @@ function IdentityTile({
   )
 }
 
+function GlowTitle({ isInView }: { isInView: boolean }) {
+  const loop = (delay: number) => ({
+    initial: { strokeDashoffset: 400, opacity: 0 },
+    animate: isInView ? { strokeDashoffset: 0, opacity: 1 } : {},
+    strokeDasharray: 400,
+    transition: { duration: 2.4, ease: 'easeInOut' as const, delay, repeat: Infinity, repeatDelay: 1.4 },
+    vectorEffect: 'non-scaling-stroke' as const,
+    fill: 'none',
+    stroke: 'oklch(0.97 0.012 85)',
+    strokeWidth: 2,
+    strokeLinecap: 'round' as const,
+    style: { filter: 'drop-shadow(0 0 4px oklch(0.97 0.012 85 / 0.9)) drop-shadow(0 0 12px oklch(0.8 0.05 265 / 0.9))' },
+  })
+
+  return (
+    <div className="relative flex flex-col items-center justify-center text-center gap-8 py-10 px-6">
+      {/* Loop 1: wraps around the name */}
+      <div className="relative px-12 py-6">
+        <svg className="absolute inset-0 w-full h-full overflow-visible pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+          <motion.rect x="2" y="2" width="96" height="96" rx="10" ry="10" {...loop(0.4)} />
+        </svg>
+        <h3 className="font-alex text-6xl md:text-8xl font-extrabold text-foreground leading-none">Aws</h3>
+      </div>
+
+      {/* Loop 2: wraps around the job title */}
+      <div className="relative px-8 py-4">
+        <svg className="absolute inset-0 w-full h-full overflow-visible pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+          <motion.rect x="2" y="2" width="96" height="96" rx="12" ry="12" {...loop(2.9)} />
+        </svg>
+        <p className="font-alex text-lg md:text-2xl font-bold text-foreground tracking-wide">Senior Graphic Design and Video Editor</p>
+      </div>
+    </div>
+  )
+}
+
 export function SpiralGallery() {
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const [origin, setOrigin] = useState<Origin | null>(null)
@@ -225,17 +260,25 @@ export function SpiralGallery() {
         </h2>
       </motion.div>
 
-      {/* Logo grid, Instagram style */}
-      <div className="identity-grid w-full px-2">
-        {identityProjects.map((project, index) => (
-          <IdentityTile
-            key={project.id}
-            project={project}
-            index={index}
-            isInView={isInView}
-            onOpen={openFrom}
-          />
-        ))}
+      <div className="w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-center gap-10">
+        <div className="flex-1 flex justify-center">
+          <GlowTitle isInView={isInView} />
+        </div>
+
+        {/* Logo grid on the side, Instagram style */}
+        <div className="w-full lg:w-[340px] shrink-0 flex justify-center">
+          <div className="identity-grid w-full px-2">
+            {identityProjects.map((project, index) => (
+              <IdentityTile
+                key={project.id}
+                project={project}
+                index={index}
+                isInView={isInView}
+                onOpen={openFrom}
+              />
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Expanded view: grows out of the tapped logo. Rendered in a portal so that
