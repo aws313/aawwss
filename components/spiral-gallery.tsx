@@ -3,8 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import Image from 'next/image'
-import { motion, useInView, AnimatePresence, useAnimation } from 'framer-motion'
-import { useDragSpin } from './use-drag-spin'
+import { motion, useInView, AnimatePresence, useAnimation, useMotionValue, useSpring } from 'framer-motion'
 
 // Visual identity projects
 const identityProjects = [
@@ -22,7 +21,6 @@ const identityProjects = [
   { id: 12, title: 'شعار', category: 'شركة عقارية', color: '#1e3a8a', image: '/images/12.webp' },
 ]
 
-const STEP_DEG = 360 / identityProjects.length
 
 // Position of the tapped logo, relative to the viewport centre, and its scale
 type Origin = { dx: number; dy: number; scale: number }
@@ -32,56 +30,118 @@ const openProps = { x: 0, y: 0, scale: 1, opacity: 1, rotate: 0 }
 
 // Cylinder carousel styles: cards sit on a ring that turns backward.
 // Hovering the ring pauses it so a logo can be inspected.
-const ringStyles = `
-  .identity-stage {
+const gridStyles = `
+  .identity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
     perspective: 1400px;
-    --ring-radius: 150px;
   }
-  .identity-face {
-    width: 110px;
-    height: 110px;
-  }
-  @media (min-width: 768px) {
-    .identity-stage { --ring-radius: 400px; }
-    .identity-face { width: 252px; height: 252px; }
-  }
-  .identity-ring {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 0;
-    height: 0;
+  .identity-sway {
+    animation: identity-sway 7s ease-in-out infinite;
     transform-style: preserve-3d;
   }
-  .identity-card {
-    position: absolute;
-    left: 0;
-    top: 0;
-    transform-style: preserve-3d;
-    backface-visibility: hidden;
-    will-change: transform;
+  @keyframes identity-sway {
+    0%, 100% { transform: rotateY(-5deg) rotateX(2deg) translateY(0); }
+    50% { transform: rotateY(5deg) rotateX(-2deg) translateY(-6px); }
   }
-  @keyframes identity-spin {
-    from { transform: rotateY(0deg); }
-    to { transform: rotateY(-360deg); }
+  .identity-tile {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 1.4rem;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    background: linear-gradient(150deg, oklch(0.34 0.07 265 / 0.6) 0%, oklch(0.2 0.06 265 / 0.75) 100%);
+    border: 1px solid oklch(0.95 0.01 85 / 0.22);
+    box-shadow: 0 30px 50px -22px oklch(0.08 0.05 265 / 0.95), inset 0 1px 0 oklch(1 0 0 / 0.18);
+  }
+  .identity-tile-inner {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    transform: translateZ(28px);
   }
   @media (prefers-reduced-motion: reduce) {
-    .identity-ring { animation: none; }
+    .identity-sway { animation: none; }
   }
 `
 
+function IdentityTile({
+  project,
+  index,
+  isInView,
+  onOpen,
+}: {
+  project: typeof identityProjects[0]
+  index: number
+  isInView: boolean
+  onOpen: (id: number, el: HTMLElement) => void
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const rx = useMotionValue(0)
+  const ry = useMotionValue(0)
+  const sx = useSpring(rx, { stiffness: 200, damping: 18 })
+  const sy = useSpring(ry, { stiffness: 200, damping: 18 })
+
+  const onMove = (e: { clientX: number; clientY: number }) => {
+    const el = ref.current
+    if (!el) return
+    const r = el.getBoundingClientRect()
+    const x = (e.clientX - r.left) / r.width - 0.5
+    const y = (e.clientY - r.top) / r.height - 0.5
+    ry.set(x * 22)
+    rx.set(-y * 22)
+  }
+  const onLeave = () => {
+    rx.set(0)
+    ry.set(0)
+  }
+
+  return (
+    // Falls from above and bounces into its grid cell
+    <motion.div
+      initial={{ y: -900, opacity: 0, rotateZ: -6 }}
+      animate={isInView ? { y: 0, opacity: 1, rotateZ: 0 } : {}}
+      transition={{ type: 'spring', stiffness: 150, damping: 11, mass: 1.4, delay: 0.1 + index * 0.08 }}
+    >
+      {/* Idle sway so the glass never looks still */}
+      <div className="identity-sway" style={{ animationDelay: `${(index * 0.7) % 5}s` }}>
+        <motion.div
+          ref={ref}
+          className="identity-tile"
+          style={{ rotateX: sx, rotateY: sy }}
+          onPointerMove={onMove}
+          onPointerLeave={onLeave}
+          onClick={() => ref.current && onOpen(project.id, ref.current)}
+        >
+          <div className="identity-tile-inner">
+            {project.image && (
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                sizes="(min-width: 768px) 260px, 33vw"
+                className="object-contain p-3 md:p-5"
+              />
+            )}
+          </div>
+        </motion.div>
+      </div>
+    </motion.div>
+  )
+}
+
 export function SpiralGallery() {
-  const [hoveredId, setHoveredId] = useState<number | null>(null)
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const [origin, setOrigin] = useState<Origin | null>(null)
   const [swapDir, setSwapDir] = useState<1 | -1>(1)
   const cardControls = useAnimation()
   const pendingOpen = useRef(false)
   const containerRef = useRef<HTMLElement>(null)
-  const stageRef = useRef<HTMLDivElement>(null)
-  const ringRef = useRef<HTMLDivElement>(null)
-  // The ring keeps turning; dragging it turns it by hand
-  useDragSpin(stageRef, ringRef, 36, -1)
   const isInView = useInView(containerRef, { once: true, margin: "-100px" })
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
@@ -151,98 +211,32 @@ export function SpiralGallery() {
       className="font-alex min-h-screen flex flex-col items-center justify-center py-20 px-4 relative overflow-hidden"
       ref={containerRef}
     >
-      <style>{ringStyles}</style>
+      <style>{gridStyles}</style>
 
       {/* Section title */}
       <motion.div
-        className="text-center mb-12"
+        className="text-center mb-10"
         initial={{ opacity: 0, y: 30 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8 }}
       >
-        <p className="text-primary text-sm tracking-[0.3em] uppercase mb-4">المعرض</p>
         <h2 className="font-alex text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground">
-          الهويات البصرية
+          الشعارات
         </h2>
       </motion.div>
 
-      {/* Rotating ring of logos */}
-      <motion.div
-        ref={stageRef}
-        className="identity-stage relative w-full max-w-5xl h-[270px] md:h-[500px] flex items-center justify-center"
-        initial={{ opacity: 0 }}
-        animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ duration: 1 }}
-      >
-        {/* Soft glow beneath the ring */}
-        <div
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 w-[70%] h-16 rounded-full blur-2xl pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(0, 212, 255, 0.35) 0%, transparent 70%)' }}
-        />
-
-        <div ref={ringRef} className="identity-ring">
-          {identityProjects.map((project, index) => {
-            const isHovered = hoveredId === project.id
-            return (
-              <div
-                key={project.id}
-                className="identity-card"
-                style={{
-                  transform: `rotateY(${index * STEP_DEG}deg) translateZ(var(--ring-radius))`,
-                }}
-              >
-                <div className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2">
-                  <motion.div
-                    className="identity-face relative rounded-2xl overflow-hidden cursor-pointer bg-background"
-                    style={{
-                      border: `2px solid ${project.color}${isHovered ? 'cc' : '55'}`,
-                      boxShadow: isHovered
-                        ? `0 0 40px ${project.color}90, 0 0 80px ${project.color}40`
-                        : `0 0 24px ${project.color}35`,
-                    }}
-                    animate={{ scale: isHovered ? 1.12 : 1 }}
-                    transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-                    onHoverStart={() => setHoveredId(project.id)}
-                    onHoverEnd={() => setHoveredId(null)}
-                    onClick={(e) => openFrom(project.id, e.currentTarget as HTMLElement)}
-                  >
-                    {project.image && (
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        sizes="(min-width: 768px) 252px, 110px"
-                        className="object-contain p-2 md:p-4"
-                      />
-                    )}
-
-                    <AnimatePresence>
-                      {isHovered && (
-                        <motion.div
-                          className="absolute inset-x-0 bottom-0 bg-background/85 backdrop-blur-sm flex flex-col items-center justify-center py-2 px-2"
-                          initial={{ opacity: 0, y: 12 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 12 }}
-                          transition={{ duration: 0.25 }}
-                        >
-                          <p className="font-alex text-sm md:text-base font-bold text-foreground truncate w-full text-center">
-                            {project.title}
-                          </p>
-                          <p className="font-alex text-xs md:text-sm font-semibold text-foreground truncate w-full text-center">
-                            {project.category}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </motion.div>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      </motion.div>
-
-      <p className="mt-6 text-muted-foreground text-xs tracking-wide">اسحب لتدوير الشعارات بيدك، وانقر لعرض التفاصيل</p>
+      {/* Logo grid, Instagram style */}
+      <div className="identity-grid w-full px-2">
+        {identityProjects.map((project, index) => (
+          <IdentityTile
+            key={project.id}
+            project={project}
+            index={index}
+            isInView={isInView}
+            onOpen={openFrom}
+          />
+        ))}
+      </div>
 
       {/* Expanded view: grows out of the tapped logo. Rendered in a portal so that
           page-level transforms cannot shift the fixed overlay away from the viewport. */}

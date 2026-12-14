@@ -66,6 +66,7 @@ const skills = [
   'تصحيح الألوان (Color Grading)',
   'تصميم واجهات وصفحات الويب',
   'استخدام أدوات الذكاء الاصطناعي',
+  'إنشاء الفيديوهات',
 ]
 
 const software = ['Adobe Photoshop', 'Adobe Illustrator', 'Adobe Premiere Pro', 'Adobe After Effects', 'Adobe InDesign']
