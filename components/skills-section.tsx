@@ -197,10 +197,10 @@ export function SkillsSection() {
   const containerRef = useRef<HTMLElement>(null)
 
   return (
-    <section ref={containerRef} className="relative py-32 px-4" id="skills">
+    <section ref={containerRef} className="relative py-16 px-4" id="skills">
       {/* Section header */}
       <motion.div
-        className="text-center mb-20"
+        className="text-center mb-10"
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}

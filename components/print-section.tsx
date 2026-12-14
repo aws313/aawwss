@@ -46,10 +46,10 @@ export function PrintSection() {
   const current = openIndex !== null ? prints[openIndex] : null
 
   return (
-    <section ref={containerRef} id="print" className="min-h-screen py-20 px-4">
+    <section ref={containerRef} id="print" className="py-14 px-4">
       {/* Section title */}
       <motion.div
-        className="text-center mb-16"
+        className="text-center mb-10"
         initial={{ opacity: 0, y: 30 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8 }}

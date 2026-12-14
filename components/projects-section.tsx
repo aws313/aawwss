@@ -207,7 +207,7 @@ export function ProjectsSection() {
   }, [isInView])
 
   return (
-    <div ref={containerRef} className="relative py-32 px-4" id="work">
+    <div ref={containerRef} className="relative py-16 px-4" id="work">
       {/* Decorative text */}
       <motion.div 
         className="absolute top-20 left-0 right-0 overflow-hidden pointer-events-none select-none"
@@ -220,7 +220,7 @@ export function ProjectsSection() {
 
       {/* Section header */}
       <motion.div
-        className="text-center mb-20 relative z-10"
+        className="text-center mb-10 relative z-10"
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}

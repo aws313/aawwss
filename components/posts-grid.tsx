@@ -200,7 +200,7 @@ export function PostsGrid() {
     <section 
       ref={containerRef}
       id="posts" 
-      className="min-h-screen py-20 px-4"
+      className="py-14 px-4"
     >
       {/* Section title */}
       <motion.div

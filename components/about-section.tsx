@@ -24,7 +24,7 @@ export function AboutSection() {
     <section 
       ref={containerRef}
       id="about" 
-      className="min-h-screen flex items-center py-20 px-4"
+      className="flex items-center py-14 px-4"
     >
       <div className="max-w-7xl mx-auto w-full">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
