@@ -160,11 +160,11 @@ export function VideosSection() {
     <section 
       ref={containerRef}
       id="videos" 
-      className="py-14 px-4"
+      className="min-h-screen py-20 px-4"
     >
       {/* Section title */}
       <motion.div
-        className="text-center mb-10"
+        className="text-center mb-16"
         initial={{ opacity: 0, y: 30 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8 }}

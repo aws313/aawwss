@@ -144,10 +144,10 @@ export function TimelineSection() {
   }, [isInView])
 
   return (
-    <div ref={containerRef} className="relative py-16 px-4" id="experience">
+    <div ref={containerRef} className="relative py-32 px-4" id="experience">
       {/* Section header */}
       <motion.div
-        className="text-center mb-10"
+        className="text-center mb-20"
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}

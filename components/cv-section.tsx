@@ -2,7 +2,7 @@
 
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { Briefcase, GraduationCap, Monitor, Sparkles } from 'lucide-react'
+import { Briefcase, GraduationCap } from 'lucide-react'
 
 const experience = [
   {
@@ -57,7 +57,6 @@ const skills = [
   'المؤثرات البصرية (VFX)',
   'تصحيح الألوان (Color Grading)',
   'تصميم واجهات وصفحات الويب',
-  'استخدام أدوات الذكاء الاصطناعي',
 ]
 
 const software = ['Adobe Photoshop', 'Adobe Illustrator', 'Adobe Premiere Pro', 'Adobe After Effects', 'Adobe InDesign']
@@ -67,117 +66,99 @@ const education = [
   'دبلوم تقني في الطرق والجسور',
 ]
 
-const stats = [
-  { value: '10+', label: 'سنوات خبرة' },
-  { value: '150+', label: 'مشروع منفذ' },
-  { value: '5', label: 'جهات عمل' },
-]
-
 export function CvSection() {
   const containerRef = useRef<HTMLElement>(null)
   const isInView = useInView(containerRef, { once: true, margin: '-100px' })
 
-  const fade = (delay: number) => ({
-    initial: { opacity: 0, y: 24 },
-    animate: isInView ? { opacity: 1, y: 0 } : {},
-    transition: { duration: 0.7, delay },
-  })
-
   return (
-    <section ref={containerRef} id="cv" className="py-16 px-4">
+    <section ref={containerRef} id="cv" className="min-h-screen py-20 px-4">
       {/* Section title */}
-      <motion.div className="text-center mb-10" {...fade(0)}>
-        <p className="text-primary text-sm tracking-[0.3em] uppercase mb-3">السيرة الذاتية</p>
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground">أوس أركان هاشم</h2>
-        <p className="mt-3 text-lg md:text-xl text-foreground/90 font-medium">مصمم جرافيك أول ومونتير فيديو</p>
+      <motion.div
+        className="text-center mb-16"
+        initial={{ opacity: 0, y: 30 }}
+        animate={isInView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.8 }}
+      >
+        <p className="text-primary text-sm tracking-[0.3em] uppercase mb-4">السيرة الذاتية</p>
+        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-glow-cyan">أوس أركان هاشم</h2>
+        <p className="mt-4 text-muted-foreground text-lg">مصمم جرافيك أول ومونتير فيديو</p>
       </motion.div>
 
-      <div className="max-w-5xl mx-auto space-y-5">
-        {/* Row 1: summary, stats and education */}
-        <div className="grid md:grid-cols-3 gap-5">
-          <motion.div {...fade(0.1)} className="glass-panel md:col-span-2 p-7 md:p-9 flex flex-col justify-between gap-6">
-            <div>
-              <h3 className="text-xl font-semibold text-foreground mb-3">الملخص المهني</h3>
-              <p className="text-foreground/90 text-base md:text-lg leading-relaxed">
-                مصمم جرافيك ومونتير فيديو بخبرة تزيد على 10 سنوات في بناء الهويات البصرية وتصميم الحملات الإعلانية وإنتاج الفيديو والموشن جرافيك. أحوّل الفكرة التسويقية إلى تصميم واضح يخدم هدف العلامة، مع دقة في الجودة وسرعة في التنفيذ.
-              </p>
-            </div>
-            <div className="grid grid-cols-3 gap-3 pt-5 border-t border-foreground/10">
-              {stats.map((st) => (
-                <div key={st.label} className="rounded-2xl bg-background/40 px-3 py-4 text-center">
-                  <p className="text-3xl md:text-4xl font-bold text-foreground">{st.value}</p>
-                  <p className="text-xs md:text-sm text-foreground/75 mt-1">{st.label}</p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
+      <div className="max-w-5xl mx-auto space-y-16">
+        {/* Summary */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="rounded-2xl border border-border/60 p-6 md:p-8"
+        >
+          <h3 className="text-xl font-semibold text-foreground mb-4">الملخص المهني</h3>
+          <p className="text-muted-foreground leading-loose">
+            مصمم جرافيك ومونتير فيديو بخبرة تزيد على 10 سنوات في بناء الهويات البصرية وتصميم الحملات الإعلانية وإنتاج الفيديو والموشن جرافيك. أحوّل الفكرة التسويقية إلى تصميم واضح يخدم هدف العلامة، مع دقة في الجودة وسرعة في التنفيذ.
+          </p>
+        </motion.div>
 
-          <motion.div {...fade(0.2)} className="glass-panel p-7 flex flex-col">
-            <h3 className="flex items-center gap-2 text-xl font-semibold text-foreground mb-5">
-              <GraduationCap className="w-5 h-5 text-primary" /> المؤهلات
-            </h3>
-            <ul className="space-y-3">
-              {education.map((e) => (
-                <li key={e} className="rounded-xl bg-background/40 px-4 py-3 text-foreground/90 leading-relaxed">{e}</li>
-              ))}
-            </ul>
-          </motion.div>
-        </div>
-
-        {/* Row 2: experience cards */}
-        <motion.div {...fade(0.15)} className="glass-panel p-6 md:p-8">
-          <h3 className="flex items-center gap-3 text-2xl font-semibold text-foreground mb-6">
+        {/* Experience timeline */}
+        <div>
+          <h3 className="flex items-center gap-3 text-2xl font-semibold text-foreground mb-8">
             <Briefcase className="w-6 h-6 text-primary" /> الخبرات العملية
           </h3>
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="relative ps-8 border-s border-primary/30 space-y-10">
             {experience.map((job, i) => (
               <motion.div
                 key={job.company}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.25 + i * 0.08 }}
-                className={`rounded-2xl bg-background/35 border border-foreground/10 p-6 ${i === experience.length - 1 ? 'md:col-span-2' : ''}`}
+                initial={{ opacity: 0, x: 20 }}
+                animate={isInView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.15 + i * 0.08 }}
+                className="relative"
               >
-                <div className="flex items-start justify-between gap-4 mb-3">
-                  <div>
-                    <h4 className="text-lg md:text-xl font-semibold text-foreground">{job.title}</h4>
-                    <p className="text-foreground/75 mt-1">{job.company}</p>
-                  </div>
-                  <span className="text-primary font-mono text-sm">0{i + 1}</span>
-                </div>
-                <ul className="space-y-2 text-foreground/90 leading-relaxed list-disc ps-5 marker:text-primary">
+                <span className="absolute -start-[37px] top-1.5 w-3 h-3 rounded-full bg-primary shadow-[0_0_12px_oklch(0.66_0.2_258/0.8)]" />
+                <h4 className="text-lg font-semibold text-foreground">{job.title}</h4>
+                <p className="text-muted-foreground mb-3">{job.company}</p>
+                <ul className="space-y-2 text-muted-foreground leading-relaxed list-disc ps-5 marker:text-primary">
                   {job.points.map((pt) => <li key={pt}>{pt}</li>)}
                 </ul>
               </motion.div>
             ))}
           </div>
-        </motion.div>
-
-        {/* Row 3: skills and software */}
-        <div className="grid md:grid-cols-3 gap-5">
-          <motion.div {...fade(0.3)} className="glass-panel md:col-span-2 p-7 md:p-9">
-            <h3 className="flex items-center gap-2 text-xl font-semibold text-foreground mb-5">
-              <Sparkles className="w-5 h-5 text-primary" /> المهارات الفنية
-            </h3>
-            <div className="flex flex-wrap gap-2.5">
-              {skills.map((s) => (
-                <span key={s} className="px-4 py-2 rounded-xl text-sm md:text-base border border-foreground/15 bg-background/40 text-foreground">{s}</span>
-              ))}
-            </div>
-            <p className="mt-6 text-foreground/75 leading-relaxed">المهارات الشخصية: إدارة المشاريع المتعددة تحت الضغط، والالتزام بالمواعيد النهائية، والعمل بروح الفريق.</p>
-          </motion.div>
-
-          <motion.div {...fade(0.4)} className="glass-panel p-7 md:p-9">
-            <h3 className="flex items-center gap-2 text-xl font-semibold text-foreground mb-5">
-              <Monitor className="w-5 h-5 text-primary" /> البرامج
-            </h3>
-            <div className="flex flex-col gap-2.5" dir="ltr">
-              {software.map((s) => (
-                <span key={s} className="px-4 py-2.5 rounded-xl text-sm md:text-base border border-foreground/15 bg-background/40 text-foreground">{s}</span>
-              ))}
-            </div>
-          </motion.div>
         </div>
+
+        {/* Skills and software */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.3 }}
+          className="grid md:grid-cols-2 gap-8"
+        >
+          <div className="rounded-2xl border border-border/60 p-6 md:p-8">
+            <h3 className="text-xl font-semibold text-foreground mb-5">المهارات الفنية</h3>
+            <div className="flex flex-wrap gap-2">
+              {skills.map((s) => (
+                <span key={s} className="px-3 py-1.5 rounded-full text-sm border border-primary/30 bg-primary/10 text-foreground">{s}</span>
+              ))}
+            </div>
+            <p className="mt-6 text-sm text-muted-foreground">المهارات الشخصية: إدارة المشاريع المتعددة تحت الضغط، الالتزام بالمواعيد النهائية، والعمل بروح الفريق.</p>
+          </div>
+
+          <div className="space-y-8">
+            <div className="rounded-2xl border border-border/60 p-6 md:p-8">
+              <h3 className="text-xl font-semibold text-foreground mb-5">البرامج</h3>
+              <div className="flex flex-wrap gap-2" dir="ltr">
+                {software.map((s) => (
+                  <span key={s} className="px-3 py-1.5 rounded-full text-sm border border-border text-muted-foreground">{s}</span>
+                ))}
+              </div>
+            </div>
+            <div className="rounded-2xl border border-border/60 p-6 md:p-8">
+              <h3 className="flex items-center gap-2 text-xl font-semibold text-foreground mb-5">
+                <GraduationCap className="w-5 h-5 text-primary" /> المؤهلات العلمية
+              </h3>
+              <ul className="space-y-2 text-muted-foreground">
+                {education.map((e) => <li key={e}>• {e}</li>)}
+              </ul>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   )
