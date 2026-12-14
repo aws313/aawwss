@@ -80,17 +80,17 @@ export function AboutSection() {
               >
                 عنِّي
               </motion.p>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+              <h2 className="font-alex text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6">
                 نبذة
               </h2>
               <motion.div
-                className="text-muted-foreground text-lg leading-relaxed"
+                className="glass-3d font-alex text-foreground text-lg font-semibold leading-relaxed p-8 md:p-10"
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.4, duration: 0.6 }}
               >
-                <p className="text-2xl font-semibold">المصمم اوس اركان</p>
-                <div className="text-sm mt-4 space-y-4">
+                <p className="text-3xl font-extrabold mb-2">المصمم اوس اركان</p>
+                <div className="text-base md:text-lg mt-4 space-y-4 font-semibold">
                   <p>
                     أنا مصمم جرافيك ومعدل فيديوهات شغوف بعملي، أواكب باستمرار كل ما هو جديد في عالم التصميم والتقنيات الرقمية، واضعًا نصب عيني هدفًا واحدًا: <strong>الارتقاء بعلامات الشركات التجارية</strong> عبر ابتكار طرق عرض تناسب طبيعة أعمالها.
                   </p>
@@ -136,12 +136,12 @@ export function AboutSection() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.8, duration: 0.6 }}
             >
-              <p className="text-sm text-muted-foreground mb-4">المهارات</p>
+              <p className="font-alex text-base font-bold text-foreground mb-4">المهارات</p>
               <div className="flex flex-wrap gap-3">
                 {skills.map((skill, i) => (
                   <motion.span
                     key={skill}
-                    className="px-4 py-2 rounded-full text-sm border border-primary/30 text-primary hover:bg-primary/10 transition-colors cursor-default"
+                    className="font-alex font-bold px-4 py-2 rounded-full text-base border border-primary/40 text-foreground hover:bg-primary/10 transition-colors cursor-default"
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={isInView ? { opacity: 1, scale: 1 } : {}}
                     transition={{ delay: 0.9 + i * 0.05, duration: 0.3 }}

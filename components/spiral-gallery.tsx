@@ -38,12 +38,12 @@ const ringStyles = `
     --ring-radius: 150px;
   }
   .identity-face {
-    width: 88px;
-    height: 88px;
+    width: 110px;
+    height: 110px;
   }
   @media (min-width: 768px) {
-    .identity-stage { --ring-radius: 360px; }
-    .identity-face { width: 208px; height: 208px; }
+    .identity-stage { --ring-radius: 400px; }
+    .identity-face { width: 252px; height: 252px; }
   }
   .identity-ring {
     position: absolute;
@@ -148,7 +148,7 @@ export function SpiralGallery() {
   return (
     <section
       id="identities"
-      className="min-h-screen flex flex-col items-center justify-center py-20 px-4 relative overflow-hidden"
+      className="font-alex min-h-screen flex flex-col items-center justify-center py-20 px-4 relative overflow-hidden"
       ref={containerRef}
     >
       <style>{ringStyles}</style>
@@ -161,7 +161,7 @@ export function SpiralGallery() {
         transition={{ duration: 0.8 }}
       >
         <p className="text-primary text-sm tracking-[0.3em] uppercase mb-4">المعرض</p>
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-glow-cyan">
+        <h2 className="font-alex text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground">
           الهويات البصرية
         </h2>
       </motion.div>
@@ -169,7 +169,7 @@ export function SpiralGallery() {
       {/* Rotating ring of logos */}
       <motion.div
         ref={stageRef}
-        className="identity-stage relative w-full max-w-5xl h-[230px] md:h-[420px] flex items-center justify-center"
+        className="identity-stage relative w-full max-w-5xl h-[270px] md:h-[500px] flex items-center justify-center"
         initial={{ opacity: 0 }}
         animate={isInView ? { opacity: 1 } : { opacity: 0 }}
         transition={{ duration: 1 }}
@@ -211,7 +211,7 @@ export function SpiralGallery() {
                         src={project.image}
                         alt={project.title}
                         fill
-                        sizes="(min-width: 768px) 208px, 88px"
+                        sizes="(min-width: 768px) 252px, 110px"
                         className="object-contain p-2 md:p-4"
                       />
                     )}
@@ -225,10 +225,10 @@ export function SpiralGallery() {
                           exit={{ opacity: 0, y: 12 }}
                           transition={{ duration: 0.25 }}
                         >
-                          <p className="text-xs md:text-sm font-semibold text-foreground truncate w-full text-center">
+                          <p className="font-alex text-sm md:text-base font-bold text-foreground truncate w-full text-center">
                             {project.title}
                           </p>
-                          <p className="text-[10px] md:text-xs text-muted-foreground truncate w-full text-center">
+                          <p className="font-alex text-xs md:text-sm font-semibold text-foreground truncate w-full text-center">
                             {project.category}
                           </p>
                         </motion.div>

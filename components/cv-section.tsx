@@ -65,6 +65,7 @@ const skills = [
   'المؤثرات البصرية (VFX)',
   'تصحيح الألوان (Color Grading)',
   'تصميم واجهات وصفحات الويب',
+  'استخدام أدوات الذكاء الاصطناعي',
 ]
 
 const software = ['Adobe Photoshop', 'Adobe Illustrator', 'Adobe Premiere Pro', 'Adobe After Effects', 'Adobe InDesign']
@@ -87,7 +88,7 @@ export function CvSection() {
   const isInView = useInView(containerRef, { once: true, margin: '-100px' })
 
   return (
-    <section ref={containerRef} id="cv" className="min-h-screen py-20 px-4">
+    <section ref={containerRef} id="cv" className="font-alex min-h-screen py-20 px-4">
       {/* Section title */}
       <motion.div
         className="text-center mb-16"
@@ -97,7 +98,7 @@ export function CvSection() {
       >
         <p className="text-primary text-sm tracking-[0.3em] uppercase mb-4">السيرة الذاتية</p>
         <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-glow-cyan">أوس أركان هاشم</h2>
-        <p className="mt-4 text-muted-foreground text-lg">مصمم جرافيك أول ومونتير فيديو</p>
+        <p className="mt-4 text-foreground font-semibold text-lg">مصمم جرافيك أول ومونتير فيديو</p>
       </motion.div>
 
       <div className="max-w-5xl mx-auto space-y-16">
@@ -131,7 +132,7 @@ export function CvSection() {
 
           <div className="rounded-2xl border border-border/60 p-6 md:p-8">
             <h3 className="text-xl font-semibold text-foreground mb-4">الملخص المهني</h3>
-            <p className="text-muted-foreground leading-loose">
+            <p className="text-foreground font-semibold leading-loose">
               مصمم جرافيك ومونتير فيديو محترف بخبرة عملية تتجاوز 6 سنوات في تطوير الهويات البصرية، تصميم الحملات الإعلانية لمنصات التواصل الاجتماعي، وإنتاج الفيديوهات الترويجية والموشن جرافيك. أتمتع بقدرة عالية على تحويل الأفكار التسويقية إلى حلول بصرية متكاملة تعزز حضور العلامات التجارية وتدعم أهدافها البيعية، مع التزام تام بمعايير الجودة والدقة وسرعة التنفيذ.
             </p>
           </div>
@@ -154,8 +155,8 @@ export function CvSection() {
                 <span className="absolute -start-[37px] top-1.5 w-3 h-3 rounded-full bg-primary shadow-[0_0_12px_oklch(0.66_0.2_258/0.8)]" />
                 <p className="text-sm text-primary mb-1" dir="ltr">{job.period}</p>
                 <h4 className="text-lg font-semibold text-foreground">{job.title}</h4>
-                <p className="text-muted-foreground mb-3">{job.company}</p>
-                <ul className="space-y-2 text-muted-foreground leading-relaxed list-disc ps-5 marker:text-primary">
+                <p className="text-foreground font-semibold mb-3">{job.company}</p>
+                <ul className="space-y-2 text-foreground font-semibold leading-relaxed list-disc ps-5 marker:text-primary">
                   {job.points.map((pt) => <li key={pt}>{pt}</li>)}
                 </ul>
               </motion.div>
@@ -177,7 +178,7 @@ export function CvSection() {
                 <span key={s} className="px-3 py-1.5 rounded-full text-sm border border-primary/30 bg-primary/10 text-foreground">{s}</span>
               ))}
             </div>
-            <p className="mt-6 text-sm text-muted-foreground">المهارات الشخصية: إدارة المشاريع المتعددة تحت الضغط، الالتزام بالمواعيد النهائية، والعمل بروح الفريق.</p>
+            <p className="mt-6 text-sm text-foreground font-semibold">المهارات الشخصية: إدارة المشاريع المتعددة تحت الضغط، الالتزام بالمواعيد النهائية، والعمل بروح الفريق.</p>
           </div>
 
           <div className="space-y-8">
@@ -185,7 +186,7 @@ export function CvSection() {
               <h3 className="text-xl font-semibold text-foreground mb-5">البرامج</h3>
               <div className="flex flex-wrap gap-2" dir="ltr">
                 {software.map((s) => (
-                  <span key={s} className="px-3 py-1.5 rounded-full text-sm border border-border text-muted-foreground">{s}</span>
+                  <span key={s} className="px-3 py-1.5 rounded-full text-sm border border-border text-foreground font-semibold">{s}</span>
                 ))}
               </div>
             </div>
@@ -193,7 +194,7 @@ export function CvSection() {
               <h3 className="flex items-center gap-2 text-xl font-semibold text-foreground mb-5">
                 <GraduationCap className="w-5 h-5 text-primary" /> المؤهلات العلمية
               </h3>
-              <ul className="space-y-2 text-muted-foreground">
+              <ul className="space-y-2 text-foreground font-semibold">
                 {education.map((e) => <li key={e}>• {e}</li>)}
               </ul>
             </div>
