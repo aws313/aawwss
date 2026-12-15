@@ -2,10 +2,8 @@
 
 import { useState, useRef, useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { motion, useInView, AnimatePresence, useAnimation } from 'framer-motion'
+import { motion, useInView, AnimatePresence, useMotionValue, useSpring } from 'framer-motion'
 import Image from 'next/image'
-import { ExternalLink, Heart, MessageCircle, Share2 } from 'lucide-react'
-import { type Origin, originProps, openProps, measureOrigin, panelWidthFor } from './origin-reveal'
 
 const posts = [
   { id: 1, title: 'شركة أبواب   ', likes: 2341, comments: 89, color: '#3b82f6', size: 'large', image: '/images/15.webp' },
@@ -25,166 +23,88 @@ const posts = [
 // Each company image is a 3x3 collage; the nine tiles are cut into /images/posts/{id}-{0..8}.webp
 const tilesFor = (post: typeof posts[0]) => Array.from({ length: 9 }, (_, n) => `/images/posts/${post.id}-${n}.webp`)
 
-// One horizontal strip of a company's nine tiles. It keeps drifting on its own; a drag or
-// swipe takes control of it (faster, slower, or backwards), and it eases back to its drift speed.
-function PostsStrip({ post, dirSign, onOpen }: { post: typeof posts[0]; dirSign: 1 | -1; onOpen: (tile: string, el: HTMLElement) => void }) {
-  const bandRef = useRef<HTMLDivElement>(null)
-  const trackRef = useRef<HTMLDivElement>(null)
+const boxStyles = `
+  .company-box {
+    transform-style: preserve-3d;
+    background: linear-gradient(150deg, oklch(0.34 0.07 265 / 0.6) 0%, oklch(0.2 0.06 265 / 0.75) 100%);
+    border: 1px solid oklch(0.95 0.01 85 / 0.22);
+    box-shadow: 0 34px 60px -26px oklch(0.08 0.05 265 / 0.95), inset 0 1px 0 oklch(1 0 0 / 0.16);
+  }
+`
 
-  useEffect(() => {
-    const band = bandRef.current
-    const track = trackRef.current
-    if (!band || !track) return
+// One company as a 3D glass box. It tilts toward the cursor; a click opens its posts.
+function CompanyBox({ post, index, isInView, onOpen }: {
+  post: typeof posts[0]
+  index: number
+  isInView: boolean
+  onOpen: (post: typeof posts[0]) => void
+}) {
+  const ref = useRef<HTMLButtonElement>(null)
+  const rx = useMotionValue(0)
+  const ry = useMotionValue(0)
+  const sx = useSpring(rx, { stiffness: 200, damping: 18 })
+  const sy = useSpring(ry, { stiffness: 200, damping: 18 })
+  const tiles = tilesFor(post)
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    // W: width of one set of nine tiles. pos: how far the strip has scrolled, kept within one set.
-    const st = { W: track.scrollWidth / 2, pos: 0, v: 0, active: false, captured: false, lastX: 0, lastT: 0, vx: 0, moved: 0 }
-    let raf = 0
-    let last = 0
-
-    const tick = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.05)
-      last = now
-      if (!st.active) {
-        const base = reduce ? 0 : (st.W / 45) * dirSign // one full set every ~45 seconds
-        st.v += (base - st.v) * (1 - Math.exp(-dt * 2))  // ease back to the drift speed
-        st.pos += st.v * dt
-      }
-      st.pos = ((st.pos % st.W) + st.W) % st.W
-      track.style.transform = `translate3d(${-st.pos}px, 0, 0)`
-      raf = requestAnimationFrame(tick)
-    }
-
-    const onDown = (e: PointerEvent) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return
-      st.active = true
-      st.captured = false
-      st.lastX = e.clientX
-      st.lastT = performance.now()
-      st.vx = 0
-      st.moved = 0
-    }
-    const onMove = (e: PointerEvent) => {
-      if (!st.active) return
-      const now = performance.now()
-      const dx = e.clientX - st.lastX
-      const dt = (now - st.lastT) / 1000
-      st.moved += Math.abs(dx)
-      // Capture the pointer only once it is clearly a drag, so a tap still reaches the tile
-      if (!st.captured && st.moved > 4) {
-        try { band.setPointerCapture(e.pointerId) } catch { /* pointer already released */ }
-        st.captured = true
-      }
-      if (dt > 0) st.vx = 0.6 * st.vx + 0.4 * (dx / dt)
-      st.pos -= dx
-      st.lastX = e.clientX
-      st.lastT = now
-    }
-    const onUp = () => {
-      if (!st.active) return
-      st.active = false
-      // A release after a pause carries no momentum
-      const idle = performance.now() - st.lastT > 100
-      const limit = st.W * 3
-      st.v = idle ? 0 : Math.max(-limit, Math.min(limit, -st.vx))
-    }
-    // After a drag, swallow the click so releasing a drag does not open a tile
-    const onClickCapture = (e: MouseEvent) => {
-      if (st.moved > 6) {
-        e.preventDefault()
-        e.stopPropagation()
-      }
-    }
-    const onDragStart = (e: Event) => e.preventDefault()
-    const onResize = () => { st.W = track.scrollWidth / 2 }
-
-    band.addEventListener('pointerdown', onDown)
-    band.addEventListener('pointermove', onMove)
-    band.addEventListener('pointerup', onUp)
-    band.addEventListener('pointercancel', onUp)
-    band.addEventListener('click', onClickCapture, true)
-    band.addEventListener('dragstart', onDragStart)
-    window.addEventListener('resize', onResize)
-    raf = requestAnimationFrame((t) => { last = t; tick(t) })
-
-    return () => {
-      cancelAnimationFrame(raf)
-      band.removeEventListener('pointerdown', onDown)
-      band.removeEventListener('pointermove', onMove)
-      band.removeEventListener('pointerup', onUp)
-      band.removeEventListener('pointercancel', onUp)
-      band.removeEventListener('click', onClickCapture, true)
-      band.removeEventListener('dragstart', onDragStart)
-      window.removeEventListener('resize', onResize)
-    }
-  }, [dirSign])
+  const onMove = (e: { clientX: number; clientY: number }) => {
+    const el = ref.current
+    if (!el) return
+    const r = el.getBoundingClientRect()
+    const x = (e.clientX - r.left) / r.width - 0.5
+    const y = (e.clientY - r.top) / r.height - 0.5
+    ry.set(x * 18)
+    rx.set(-y * 18)
+  }
+  const onLeave = () => {
+    rx.set(0)
+    ry.set(0)
+  }
 
   return (
-    <div
-      ref={bandRef}
-      dir="ltr"
-      className="posts-band overflow-hidden cursor-grab active:cursor-grabbing select-none"
-      style={{ touchAction: 'pan-y' }}
+    <motion.div
+      initial={{ opacity: 0, y: 40, rotateX: 12 }}
+      animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : {}}
+      transition={{ duration: 0.7, delay: 0.1 + index * 0.08 }}
     >
-      <div ref={trackRef} className="flex gap-3 md:gap-4 pe-3 md:pe-4 w-max will-change-transform">
-        {[...tilesFor(post), ...tilesFor(post)].map((tile, i) => (
-          <button
-            key={`${post.id}-${i}`}
-            type="button"
-            aria-label={post.title}
-            onClick={(e) => onOpen(tile, e.currentTarget as HTMLElement)}
-            className="relative shrink-0 w-40 md:w-56 aspect-square rounded-xl overflow-hidden border"
-            style={{ borderColor: `${post.color}40` }}
-          >
-            <Image src={tile} alt={post.title} fill sizes="(min-width: 768px) 224px, 160px" className="object-cover" draggable={false} />
-          </button>
-        ))}
-      </div>
-    </div>
+      <motion.button
+        ref={ref}
+        type="button"
+        onClick={() => onOpen(post)}
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
+        style={{ rotateX: sx, rotateY: sy }}
+        className="company-box group w-full rounded-[1.6rem] p-3 md:p-4 text-start cursor-pointer"
+      >
+        <div className="relative aspect-square rounded-2xl overflow-hidden" style={{ transform: 'translateZ(30px)' }}>
+          <Image
+            src={tiles[0]}
+            alt={post.title.trim()}
+            fill
+            sizes="(min-width: 1024px) 30vw, 50vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+        </div>
+        <div className="mt-3 px-1" style={{ transform: 'translateZ(40px)' }}>
+          <p className="font-bold text-lg md:text-xl text-foreground truncate">{post.title.trim()}</p>
+          <p className="text-sm text-foreground/75">{tiles.length} تصاميم</p>
+        </div>
+      </motion.button>
+    </motion.div>
   )
 }
 
 export function PostsGrid() {
-  const [selectedPost, setSelectedPost] = useState<typeof posts[0] | null>(null)
-  const [selectedTile, setSelectedTile] = useState<string>('')
-  const [origin, setOrigin] = useState<Origin | null>(null)
-  const cardControls = useAnimation()
-  const pendingOpen = useRef(false)
+  const [selected, setSelected] = useState<typeof posts[0] | null>(null)
   const containerRef = useRef<HTMLElement>(null)
-  const isInView = useInView(containerRef, { once: true, margin: "-100px" })
+  const isInView = useInView(containerRef, { once: true, margin: '-100px' })
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
 
-  // Open the expanded view growing out of the tapped tile
-  const openFrom = (post: typeof posts[0], tile: string, el: HTMLElement) => {
-    pendingOpen.current = true
-    setOrigin(measureOrigin(el, panelWidthFor(672)))
-    setSelectedTile(tile)
-    setSelectedPost(post)
-  }
-
-  // Animate back to the tapped post, then unmount the overlay
-  const closeModal = async () => {
-    if (!selectedPost) return
-    if (origin) {
-      await cardControls.start({ ...originProps(origin), transition: { duration: 0.4, ease: [0.4, 0, 0.2, 1] } })
-    }
-    setSelectedPost(null)
-  }
-
-  // When the overlay mounts from a tap, start the panel at the post's position
-  useEffect(() => {
-    if (!selectedPost || !origin || !pendingOpen.current) return
-    pendingOpen.current = false
-    cardControls.set(originProps(origin))
-    cardControls.start({ ...openProps, transition: { type: 'spring', stiffness: 170, damping: 22 } })
-  }, [selectedPost, origin, cardControls])
-
   // Escape closes, and the page does not scroll behind the overlay
   useEffect(() => {
-    if (!selectedPost) return
+    if (!selected) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeModal()
+      if (e.key === 'Escape') setSelected(null)
     }
     window.addEventListener('keydown', onKey)
     const prevOverflow = document.body.style.overflow
@@ -193,18 +113,15 @@ export function PostsGrid() {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = prevOverflow
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedPost])
+  }, [selected])
 
   return (
-    <section 
-      ref={containerRef}
-      id="posts" 
-      className="min-h-screen py-20 px-4"
-    >
+    <section ref={containerRef} id="posts" className="py-16 px-4">
+      <style>{boxStyles}</style>
+
       {/* Section title */}
       <motion.div
-        className="text-center mb-16"
+        className="text-center mb-10"
         initial={{ opacity: 0, y: 30 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8 }}
@@ -215,113 +132,58 @@ export function PostsGrid() {
         </h2>
       </motion.div>
 
-      {/* One horizontal strip per company, each showing its nine tiles. Strips keep drifting
-          on their own, alternating direction; drag or swipe a strip to move it yourself. */}
-      <div className="space-y-4 md:space-y-6">
-        {posts.map((post, bi) => (
-          <PostsStrip
-            key={post.id}
-            post={post}
-            dirSign={bi % 2 === 0 ? 1 : -1}
-            onOpen={(tile, el) => openFrom(post, tile, el)}
-          />
+      {/* One 3D box per company */}
+      <div className="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8" style={{ perspective: 1400 }}>
+        {posts.map((post, i) => (
+          <CompanyBox key={post.id} post={post} index={i} isInView={isInView} onOpen={setSelected} />
         ))}
       </div>
 
-      {/* Expanded view: grows out of the tapped post. Rendered in a portal so page-level
-          transforms cannot shift the fixed overlay away from the viewport. */}
-      {mounted && createPortal(<AnimatePresence>
-        {selectedPost && (
-          <motion.div
-            key="post-overlay"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 backdrop-blur-lg p-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-            onClick={closeModal}
-          >
-            <button
-              type="button"
-              aria-label="إغلاق"
-              onClick={(e) => { e.stopPropagation(); closeModal() }}
-              className="fixed top-5 end-5 z-10 w-11 h-11 rounded-full border border-white/20 bg-background/70 text-foreground text-2xl leading-none flex items-center justify-center"
-            >
-              ×
-            </button>
+      {/* A company's posts, two per row, filling the screen */}
+      {mounted && createPortal(
+        <AnimatePresence>
+          {selected && (
             <motion.div
-              className="max-w-2xl w-full rounded-2xl overflow-hidden"
-              style={{
-                background: `linear-gradient(135deg, ${selectedPost.color}20 0%, ${selectedPost.color}05 100%)`,
-                border: `2px solid ${selectedPost.color}50`,
-                boxShadow: `0 0 80px ${selectedPost.color}40`,
-              }}
-              animate={cardControls}
-              onClick={(e) => e.stopPropagation()}
+              key="company-overlay"
+              className="fixed inset-0 z-50 flex flex-col bg-background/95 backdrop-blur-xl"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
             >
-              {/* Image area */}
-              <div className="aspect-square max-h-[70vh] mx-auto relative bg-black">
-                {selectedPost.image && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-black">
-                    <Image
-                      src={selectedTile}
-                      alt={selectedPost.title}
-                      width={1600}
-                      height={900}
-                      className="object-contain w-full h-full"
-                    />
-                  </div>
-                )}
-                <div 
-                  className="absolute inset-0 opacity-20"
-                  style={{
-                    backgroundImage: `
-                      linear-gradient(${selectedPost.color}40 1px, transparent 1px),
-                      linear-gradient(90deg, ${selectedPost.color}40 1px, transparent 1px)
-                    `,
-                    backgroundSize: '30px 30px'
-                  }}
-                />
+              <div className="flex items-center justify-between px-5 md:px-8 py-4 border-b border-foreground/10">
+                <h3 className="text-xl md:text-2xl font-bold text-foreground">{selected.title.trim()}</h3>
+                <button
+                  type="button"
+                  aria-label="إغلاق"
+                  onClick={() => setSelected(null)}
+                  className="w-11 h-11 rounded-full border border-foreground/20 bg-background/70 text-foreground text-2xl leading-none flex items-center justify-center"
+                >
+                  ×
+                </button>
               </div>
-              
-              {/* Content */}
-              <div className="p-6">
-                <h3 className="text-2xl font-bold text-foreground mb-2">{selectedPost.title}</h3>
-                <p className="text-muted-foreground mb-4">
-                  استكشاف اللون والشكل والجماليات الرقمية التي تدفع حدود التصميم البصري.
-                </p>
-                <div className="flex items-center justify-between">
-                  <div className="flex gap-6 text-muted-foreground">
-                    <span className="flex items-center gap-2">
-                      <Heart className="w-5 h-5" style={{ color: selectedPost.color }} />
-                      {selectedPost.likes.toLocaleString()}
-                    </span>
-                    <span className="flex items-center gap-2">
-                      <MessageCircle className="w-5 h-5" style={{ color: selectedPost.color }} />
-                      {selectedPost.comments}
-                    </span>
-                    <span className="flex items-center gap-2">
-                      <Share2 className="w-5 h-5" style={{ color: selectedPost.color }} />
-                      مشاركة
-                    </span>
-                  </div>
-                    <motion.button
-                      className="px-6 py-2 rounded-full font-medium"
-                      style={{
-                        background: selectedPost.color,
-                        color: '#000',
-                      }}
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
+
+              <div className="flex-1 overflow-y-auto p-3 md:p-6">
+                <div className="grid grid-cols-2 gap-3 md:gap-5 max-w-4xl mx-auto">
+                  {tilesFor(selected).map((src, i) => (
+                    <motion.div
+                      key={src}
+                      initial={{ opacity: 0, y: 24, rotateX: 10 }}
+                      animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                      transition={{ delay: i * 0.05, duration: 0.5 }}
+                      className="relative aspect-square rounded-xl overflow-hidden border"
+                      style={{ borderColor: `${selected.color}66` }}
                     >
-                      عرض المشروع بالكامل
-                    </motion.button>
+                      <Image src={src} alt={selected.title.trim()} fill sizes="50vw" className="object-cover" />
+                    </motion.div>
+                  ))}
                 </div>
               </div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>, document.body)}
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </section>
   )
 }
