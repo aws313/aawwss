@@ -4,17 +4,18 @@ import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import Image from 'next/image'
 import { TextReveal } from './page-transition'
-import { Award, Briefcase, MapPin, Calendar } from 'lucide-react'
+import { Palette, Clapperboard, Play, Printer, Pipette, Wand2, Globe, BrainCircuit, Video } from 'lucide-react'
 
-const stats = [
-  { label: 'سنوات خبرة', value: '10+', icon: Calendar },
-  { label: 'المشاريع المكتملة', value: '150+', icon: Briefcase },
-]
-
-const skills = [
-  'هويات بصرية', 'تحرير فيديو', 'موشن جرافيك',
-  'الطباعة', 'تصحيح الألوان', 'المؤثرات البصرية', 'إنشاء صفحات ويب',
-  'استخدام أدوات الذكاء الاصطناعي', 'إنشاء الفيديوهات'
+const skills: { label: string; icon: typeof Palette }[] = [
+  { label: 'هويات بصرية', icon: Palette },
+  { label: 'تحرير فيديو', icon: Clapperboard },
+  { label: 'موشن جرافيك', icon: Play },
+  { label: 'الطباعة', icon: Printer },
+  { label: 'تصحيح الألوان', icon: Pipette },
+  { label: 'المؤثرات البصرية', icon: Wand2 },
+  { label: 'إنشاء صفحات ويب', icon: Globe },
+  { label: 'استخدام أدوات الذكاء الاصطناعي', icon: BrainCircuit },
+  { label: 'إنشاء الفيديوهات', icon: Video },
 ]
 
 export function AboutSection() {
@@ -64,51 +65,25 @@ export function AboutSection() {
               </motion.div>
             </div>
 
-            {/* Stats */}
-            <motion.div
-              className="grid grid-cols-2 md:grid-cols-4 gap-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.5, duration: 0.6 }}
-            >
-              {stats.map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  className="glass-card p-4 rounded-xl text-center"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.6 + i * 0.1, duration: 0.5 }}
-                  whileHover={{ 
-                    scale: 1.05,
-                    boxShadow: '0 0 30px rgba(0, 212, 255, 0.3)'
-                  }}
-                >
-                  <stat.icon className="w-5 h-5 text-primary mx-auto mb-2" />
-                  <p className="text-2xl font-bold text-foreground">{stat.value}</p>
-                  <p className="text-xs text-muted-foreground">{stat.label}</p>
-                </motion.div>
-              ))}
-            </motion.div>
-
             {/* Skills */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.8, duration: 0.6 }}
             >
-              <p className="font-alex text-base font-bold text-foreground mb-4">المهارات</p>
-              <div className="flex flex-wrap gap-3">
+              <p className="font-alex text-xl font-extrabold text-foreground mb-4">المهارات</p>
+              <div className="glass-3d rounded-[2rem] p-5 md:p-7 grid grid-cols-2 md:grid-cols-3 gap-4">
                 {skills.map((skill, i) => (
-                  <motion.span
-                    key={skill}
-                    className="font-alex font-bold px-4 py-2 rounded-full text-base border border-primary/40 text-foreground hover:bg-primary/10 transition-colors cursor-default"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ delay: 0.9 + i * 0.05, duration: 0.3 }}
-                    whileHover={{ scale: 1.05 }}
+                  <motion.div
+                    key={skill.label}
+                    className="glass-3d rounded-2xl p-4 md:p-5 flex flex-col items-center justify-center gap-3 text-center cursor-default"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ delay: 0.9 + i * 0.05, duration: 0.4 }}
                   >
-                    {skill}
-                  </motion.span>
+                    <skill.icon className="w-7 h-7 md:w-8 md:h-8 text-foreground" />
+                    <span className="font-alex font-bold text-sm md:text-base text-foreground leading-snug">{skill.label}</span>
+                  </motion.div>
                 ))}
               </div>
             </motion.div>
