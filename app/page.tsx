@@ -3,6 +3,7 @@
 import { Navigation } from '@/components/navigation'
 import { DesignToolField } from '@/components/design-tool-field'
 import { HeroSection } from '@/components/hero-section'
+import { FeaturedWork } from '@/components/featured-work'
 import { AboutSection } from '@/components/about-section'
 import { SpiralGallery } from '@/components/spiral-gallery'
 import { PostsGrid } from '@/components/posts-grid'
@@ -24,6 +25,9 @@ export default function Home() {
       <div className="relative z-10">
         {/* Page 1: Hero with Logo */}
         <HeroSection />
+
+        {/* Three strongest pieces, right under the hero */}
+        <FeaturedWork />
         
         {/* Page 2: About / Information */}
         <AboutSection />

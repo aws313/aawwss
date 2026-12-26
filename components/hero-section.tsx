@@ -30,7 +30,7 @@ export function HeroSection() {
   return (
     <div 
       ref={containerRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-[75svh] md:min-h-[80vh] flex items-center justify-center overflow-hidden"
     >
       {/* Gradient orbs */}
       <div className="absolute inset-0 overflow-hidden">

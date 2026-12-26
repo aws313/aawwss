@@ -6,18 +6,18 @@ import { motion, useInView, AnimatePresence, useMotionValue, useSpring } from 'f
 import Image from 'next/image'
 
 const posts = [
-  { id: 1, title: 'شركة أبواب   ', likes: 2341, comments: 89, color: '#3b82f6', size: 'large', image: '/images/15.webp' },
-  { id: 2, title: 'شركة عقارات  ', likes: 1876, comments: 56, color: '#e8eefc', size: 'medium', image: '/images/16.webp' },
-  { id: 3, title: 'شركة طاقة شمسية  ', likes: 3102, comments: 124, color: '#1e3a8a', size: 'medium', image: '/images/17.webp' },
-  { id: 4, title: 'شركة مزاد سيارات  ', likes: 4521, comments: 201, color: '#3b82f6', size: 'large', image: '/images/18.webp' },
-  { id: 5, title: '  شركة أبراج', likes: 1543, comments: 67, color: '#e8eefc', size: 'small', image: '/images/19.webp' },
-  { id: 6, title: '  منتجات طبية', likes: 2189, comments: 92, color: '#1e3a8a', size: 'small', image: '/images/20.webp' },
-  { id: 7, title: 'شركة سفر وسياحة  ', likes: 3678, comments: 156, color: '#3b82f6', size: 'medium', image: '/images/21.webp' },
-  { id: 8, title: '   شركة حلول برمجية', likes: 2901, comments: 111, color: '#e8eefc', size: 'large', image: '/images/22.webp' },
-  { id: 9, title: ' شركة امنية', likes: 1987, comments: 78, color: '#1e3a8a', size: 'small', image: '/images/23.webp' },
-  { id: 10, title: '   شركة هواتف ', likes: 4102, comments: 189, color: '#3b82f6', size: 'medium', image: '/images/24.webp' },
-  { id: 11, title: ' شركة نقل وسفر', likes: 2567, comments: 98, color: '#e8eefc', size: 'small', image: '/images/25.webp' },
-  { id: 12, title: '   شركة توصيل', likes: 5234, comments: 234, color: '#1e3a8a', size: 'large', image: '/images/26.webp' },
+  { id: 1, title: 'DOOR', likes: 2341, comments: 89, color: '#3b82f6', size: 'large', image: '/images/15.webp' },
+  { id: 2, title: 'أكنان', likes: 1876, comments: 56, color: '#e8eefc', size: 'medium', image: '/images/16.webp' },
+  { id: 3, title: 'البشير للطاقة الشمسية', likes: 3102, comments: 124, color: '#1e3a8a', size: 'medium', image: '/images/17.webp' },
+  { id: 4, title: 'شركة البلداوي', likes: 4521, comments: 201, color: '#3b82f6', size: 'large', image: '/images/18.webp' },
+  { id: 5, title: 'أبراج دار العمران', likes: 1543, comments: 67, color: '#e8eefc', size: 'small', image: '/images/19.webp' },
+  { id: 6, title: 'صيدلية فينكس', likes: 2189, comments: 92, color: '#1e3a8a', size: 'small', image: '/images/20.webp' },
+  { id: 7, title: 'مملكة الهيبة للسفر والسياحة', likes: 3678, comments: 156, color: '#3b82f6', size: 'medium', image: '/images/21.webp' },
+  { id: 8, title: 'مجموعة المنار للبرمجيات', likes: 2901, comments: 111, color: '#e8eefc', size: 'large', image: '/images/22.webp' },
+  { id: 9, title: 'شركة الشرق الأوسط', likes: 1987, comments: 78, color: '#1e3a8a', size: 'small', image: '/images/23.webp' },
+  { id: 10, title: 'مجموعة رويال', likes: 4102, comments: 189, color: '#3b82f6', size: 'medium', image: '/images/24.webp' },
+  { id: 11, title: 'شركة شراع الزين', likes: 2567, comments: 98, color: '#e8eefc', size: 'small', image: '/images/25.webp' },
+  { id: 12, title: 'طريق الملك', likes: 5234, comments: 234, color: '#1e3a8a', size: 'large', image: '/images/26.webp' },
 ]
 
 // Each company image is a 3x3 collage; the nine tiles are cut into /images/posts/{id}-{0..8}.webp
@@ -95,6 +95,8 @@ function CompanyBox({ post, index, isInView, onOpen }: {
 
 export function PostsGrid() {
   const [selected, setSelected] = useState<typeof posts[0] | null>(null)
+  const [showAll, setShowAll] = useState(false)
+  const visiblePosts = showAll ? posts : posts.slice(0, 8)
   const containerRef = useRef<HTMLElement>(null)
   const isInView = useInView(containerRef, { once: true, margin: '-100px' })
   const [mounted, setMounted] = useState(false)
@@ -134,10 +136,23 @@ export function PostsGrid() {
 
       {/* One 3D box per company */}
       <div className="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8" style={{ perspective: 1400 }}>
-        {posts.map((post, i) => (
+        {visiblePosts.map((post, i) => (
           <CompanyBox key={post.id} post={post} index={i} isInView={isInView} onOpen={setSelected} />
         ))}
       </div>
+
+      {/* The first 8 companies show; the rest open with this button */}
+      {!showAll && posts.length > 8 && (
+        <div className="mt-10 text-center">
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="px-8 py-3 rounded-full border border-foreground/25 bg-background/60 text-foreground font-bold hover:bg-foreground/10 transition-colors"
+          >
+            عرض المزيد
+          </button>
+        </div>
+      )}
 
       {/* A company's posts, two per row, filling the screen */}
       {mounted && createPortal(

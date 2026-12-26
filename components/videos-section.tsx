@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, useInView, AnimatePresence, useAnimation } from 'framer-motion'
-import { Play, Pause, Volume2, VolumeX, Maximize2, Clock, Eye } from 'lucide-react'
+import { Play, Pause, Volume2, VolumeX, Maximize2, Clock } from 'lucide-react'
 import { type Origin, originProps, openProps, measureOrigin, panelWidthFor } from './origin-reveal'
 
 const videos = [
@@ -11,7 +11,6 @@ const videos = [
     id: 1, 
     title: 'فديو مجمع داماك', 
     duration: '2:34', 
-    views: '12.4K',
     category: 'فديو اعلان ',
     color: '#3b82f6',
   featured: true,
@@ -22,7 +21,6 @@ const videos = [
     id: 2, 
     title: 'فديو شركة تصميم ', 
     duration: '1:45', 
-    views: '8.7K',
     category: 'فديو موشن',
     color: '#e8eefc',
   featured: false,
@@ -33,7 +31,6 @@ const videos = [
     id: 3, 
     title: 'فديو شركة الدبوس للتوزيع', 
     duration: '3:12', 
-    views: '15.2K',
     category: 'فديو اعلان مع موشن',
     color: '#1e3a8a',
   featured: false,
@@ -44,7 +41,6 @@ const videos = [
     id: 4, 
     title: '3D Product Visualization', 
     duration: '2:08', 
-    views: '9.3K',
     category: '3D Design',
     color: '#3b82f6',
     featured: false 
@@ -53,7 +49,6 @@ const videos = [
     id: 5, 
     title: 'Typography in Motion', 
     duration: '1:56', 
-    views: '11.1K',
     category: 'Typography',
     color: '#e8eefc',
     featured: false 
@@ -62,7 +57,6 @@ const videos = [
     id: 6, 
     title: 'Abstract Visual Journey', 
     duration: '4:21', 
-    views: '18.9K',
     category: 'Experimental',
     color: '#1e3a8a',
     featured: false 
@@ -147,7 +141,6 @@ export function VideosSection() {
       id: num,
       title: rightTitles[num] ?? `فيديو ${num}`,
       duration: '0:30',
-      views: '1.2K',
       category: 'عرض',
       color: colorCycle[i % colorCycle.length],
       featured: false,
@@ -244,12 +237,8 @@ export function VideosSection() {
 
                 <div className="mt-3">
                   <h4 className="font-semibold text-foreground">{video.title}</h4>
-                  <div className="flex items-center justify-between text-sm text-muted-foreground mt-1">
+                  <div className="text-sm text-muted-foreground mt-1">
                     <span>{video.category}</span>
-                    <span className="flex items-center gap-1">
-                      <Eye className="w-3 h-3" />
-                      {video.views} مشاهدة
-                    </span>
                   </div>
                 </div>
               </motion.div>
@@ -384,12 +373,6 @@ export function VideosSection() {
                     <h3 className="text-2xl font-bold text-foreground">{selectedVideo.title}</h3>
                     <p className="text-muted-foreground mt-2">
                      فديو موشن جرافيك .
-                    </p>
-                  </div>
-                  <div className="text-right text-sm text-muted-foreground">
-                    <p className="flex items-center gap-1 justify-end">
-                      <Eye className="w-4 h-4" />
-                      {selectedVideo.views} views
                     </p>
                   </div>
                 </div>
