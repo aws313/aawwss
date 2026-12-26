@@ -22,7 +22,7 @@ export function HeroSection() {
     setMounted(true)
   }, [])
 
-  const nameLetters = " SWA ".split("")
+  const nameWords = ["DESIGNER", "AWS"]
   const titleWords = ["Senior graphic designer"]
 
   if (!mounted) return null
@@ -191,39 +191,43 @@ export function HeroSection() {
 
         {/* Glowing name */}
         <motion.div className="mb-6">
-          <div className="flex justify-center gap-2 md:gap-4 flex-wrap">
-            {nameLetters.map((letter, i) => (
-              <motion.span
-                key={i}
-                className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tight"
-                style={{
-                  color: letter === " " ? "transparent" : "oklch(0.95 0.01 270)",
-                  textShadow: letter !== " " ? `
-                    0 0 10px oklch(0.66 0.2 258 / 0.8),
-                    0 0 20px oklch(0.66 0.2 258 / 0.6),
-                    0 0 40px oklch(0.66 0.2 258 / 0.4),
-                    0 0 80px oklch(0.66 0.2 258 / 0.2)
-                  ` : "none"
-                }}
-                initial={{ opacity: 0, y: 50, rotateX: -90 }}
-                animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                transition={{
-                  duration: 0.8,
-                  delay: 0.5 + i * 0.05,
-                  ease: [0.16, 1, 0.3, 1]
-                }}
-                whileHover={{
-                  scale: 1.1,
-                  textShadow: `
-                    0 0 20px oklch(0.94 0.02 255 / 1),
-                    0 0 40px oklch(0.94 0.02 255 / 0.8),
-                    0 0 60px oklch(0.94 0.02 255 / 0.6)
-                  `,
-                  transition: { duration: 0.2 }
-                }}
-              >
-                {letter === " " ? "\u00A0" : letter}
-              </motion.span>
+          <div dir="ltr" className="flex justify-center flex-wrap gap-x-4 md:gap-x-8 gap-y-1">
+            {nameWords.map((word, w) => (
+              <div key={word} className="flex gap-1 md:gap-3">
+                {word.split("").map((letter, i) => (
+                  <motion.span
+                    key={`${w}-${i}`}
+                    className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight"
+                    style={{
+                      color: "oklch(0.95 0.01 270)",
+                      textShadow: `
+                        0 0 10px oklch(0.66 0.2 258 / 0.8),
+                        0 0 20px oklch(0.66 0.2 258 / 0.6),
+                        0 0 40px oklch(0.66 0.2 258 / 0.4),
+                        0 0 80px oklch(0.66 0.2 258 / 0.2)
+                      `
+                    }}
+                    initial={{ opacity: 0, y: 50, rotateX: -90 }}
+                    animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                    transition={{
+                      duration: 0.8,
+                      delay: 0.5 + (w * 8 + i) * 0.05,
+                      ease: [0.16, 1, 0.3, 1]
+                    }}
+                    whileHover={{
+                      scale: 1.1,
+                      textShadow: `
+                        0 0 20px oklch(0.94 0.02 255 / 1),
+                        0 0 40px oklch(0.94 0.02 255 / 0.8),
+                        0 0 60px oklch(0.94 0.02 255 / 0.6)
+                      `,
+                      transition: { duration: 0.2 }
+                    }}
+                  >
+                    {letter}
+                  </motion.span>
+                ))}
+              </div>
             ))}
           </div>
         </motion.div>
