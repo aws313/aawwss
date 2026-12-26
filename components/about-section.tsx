@@ -4,7 +4,7 @@ import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import Image from 'next/image'
 import { TextReveal } from './page-transition'
-import { Palette, Printer, Pipette, Wand2, Globe, BrainCircuit, Video } from 'lucide-react'
+import { Palette, Printer, Pipette, Wand2, Globe, BrainCircuit } from 'lucide-react'
 
 const skills: { label: string; icon: typeof Palette }[] = [
   { label: 'هويات بصرية', icon: Palette },
@@ -12,8 +12,7 @@ const skills: { label: string; icon: typeof Palette }[] = [
   { label: 'تصحيح الألوان', icon: Pipette },
   { label: 'المؤثرات البصرية', icon: Wand2 },
   { label: 'إنشاء صفحات ويب', icon: Globe },
-  { label: 'استخدام أدوات الذكاء الاصطناعي', icon: BrainCircuit },
-  { label: 'إنشاء الفيديوهات', icon: Video },
+  { label: 'إتقان استخدام أدوات الذكاء الاصطناعي', icon: BrainCircuit },
 ]
 
 export function AboutSection() {
