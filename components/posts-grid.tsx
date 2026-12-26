@@ -6,7 +6,7 @@ import { motion, useInView, AnimatePresence, useMotionValue, useSpring } from 'f
 import Image from 'next/image'
 
 const posts = [
-  { id: 1, title: 'DOOR', likes: 2341, comments: 89, color: '#3b82f6', size: 'large', image: '/images/15.webp' },
+  { id: 1, title: 'MDOOR', likes: 2341, comments: 89, color: '#3b82f6', size: 'large', image: '/images/15.webp' },
   { id: 2, title: 'أكنان', likes: 1876, comments: 56, color: '#e8eefc', size: 'medium', image: '/images/16.webp' },
   { id: 3, title: 'البشير للطاقة الشمسية', likes: 3102, comments: 124, color: '#1e3a8a', size: 'medium', image: '/images/17.webp' },
   { id: 4, title: 'شركة البلداوي', likes: 4521, comments: 201, color: '#3b82f6', size: 'large', image: '/images/18.webp' },
