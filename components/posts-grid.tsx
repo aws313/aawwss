@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import { motion, useInView, AnimatePresence, useMotionValue, useSpring } from 'framer-motion'
 import Image from 'next/image'
 
-const posts = [
+export const posts = [
   { id: 1, title: 'MDOOR', likes: 2341, comments: 89, color: '#3b82f6', size: 'large', image: '/images/15.webp' },
   { id: 2, title: 'أكنان', likes: 1876, comments: 56, color: '#e8eefc', size: 'medium', image: '/images/16.webp' },
   { id: 3, title: 'البشير للطاقة الشمسية', likes: 3102, comments: 124, color: '#1e3a8a', size: 'medium', image: '/images/17.webp' },
@@ -21,7 +21,7 @@ const posts = [
 // Each company image is a 3x3 collage; the nine tiles are cut into /images/posts/{id}-{0..8}.webp
 // Tiles taken off the site for a company (by tile number). 11: the airplane and handshake posts.
 const hiddenTiles: Record<number, number[]> = { 11: [1, 2] }
-const tilesFor = (post: typeof posts[0]) =>
+export const tilesFor = (post: typeof posts[0]) =>
   Array.from({ length: 9 }, (_, n) => n)
     .filter((n) => !(hiddenTiles[post.id] ?? []).includes(n))
     .map((n) => `/images/posts/${post.id}-${n}.webp`)
