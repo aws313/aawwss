@@ -11,7 +11,6 @@ const posts = [
   { id: 3, title: 'البشير للطاقة الشمسية', likes: 3102, comments: 124, color: '#1e3a8a', size: 'medium', image: '/images/17.webp' },
   { id: 4, title: 'شركة البلداوي', likes: 4521, comments: 201, color: '#3b82f6', size: 'large', image: '/images/18.webp' },
   { id: 5, title: 'أبراج دار العمران', likes: 1543, comments: 67, color: '#e8eefc', size: 'small', image: '/images/19.webp' },
-  { id: 6, title: 'صيدلية فينكس', likes: 2189, comments: 92, color: '#1e3a8a', size: 'small', image: '/images/20.webp' },
   { id: 7, title: 'مملكة الهيبة للسفر والسياحة', likes: 3678, comments: 156, color: '#3b82f6', size: 'medium', image: '/images/21.webp' },
   { id: 9, title: 'شركة الشرق الأوسط', likes: 1987, comments: 78, color: '#1e3a8a', size: 'small', image: '/images/23.webp' },
   { id: 10, title: 'مجموعة رويال', likes: 4102, comments: 189, color: '#3b82f6', size: 'medium', image: '/images/24.webp' },
