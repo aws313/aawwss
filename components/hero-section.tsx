@@ -23,7 +23,7 @@ export function HeroSection() {
   }, [])
 
   const nameLetters = " SWA ".split("")
-  const titleWords = ["Senior graphic designer & video editor"]
+  const titleWords = ["Senior graphic designer"]
 
   if (!mounted) return null
 

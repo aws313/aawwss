@@ -14,7 +14,7 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Designer AWS | Senior Graphic Designer and Video Editor',
+  title: 'Designer AWS | Senior Graphic Designer',
   description: 'Interested in developing visual identities for companies with extensive experience',
   generator: 'v0.app',
   icons: {
