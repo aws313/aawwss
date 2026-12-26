@@ -16,7 +16,7 @@ const posts = [
   { id: 8, title: 'مجموعة المنار للبرمجيات', likes: 2901, comments: 111, color: '#e8eefc', size: 'large', image: '/images/22.webp' },
   { id: 9, title: 'شركة الشرق الأوسط', likes: 1987, comments: 78, color: '#1e3a8a', size: 'small', image: '/images/23.webp' },
   { id: 10, title: 'مجموعة رويال', likes: 4102, comments: 189, color: '#3b82f6', size: 'medium', image: '/images/24.webp' },
-  { id: 11, title: 'شركة شراع الزين', likes: 2567, comments: 98, color: '#e8eefc', size: 'small', image: '/images/25.webp' },
+  { id: 11, title: 'شركة مربع السفر', likes: 2567, comments: 98, color: '#e8eefc', size: 'small', image: '/images/25.webp' },
   { id: 12, title: 'طريق الملك', likes: 5234, comments: 234, color: '#1e3a8a', size: 'large', image: '/images/26.webp' },
 ]
 
