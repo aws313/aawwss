@@ -3,18 +3,18 @@
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 
-// Three of the strongest pieces, shown right under the hero so the first screen has work in it
+// Three of the strongest social media designs, shown right under the hero so the first screen has work in it
 const featured = [
-  { title: 'فديو مجمع داماك', kind: 'فديو إعلان', image: '/video/1.jpg', href: '#videos' },
-  { title: 'فديو شركة الدبوس للتوزيع', kind: 'فديو إعلان', image: '/video/3.jpg', href: '#videos' },
-  { title: 'شركة البلداوي', kind: 'تصاميم سوشيال ميديا', image: '/images/posts/4-0.webp', href: '#posts' },
+  { title: 'مجموعة رويال', kind: 'تصاميم سوشيال ميديا', image: '/images/posts/10-0.webp', href: '#posts' },
+  { title: 'أكنان', kind: 'تصاميم سوشيال ميديا', image: '/images/posts/2-0.webp', href: '#posts' },
+  { title: 'طريق الملك', kind: 'تصاميم سوشيال ميديا', image: '/images/posts/12-0.webp', href: '#posts' },
 ]
 
 export function FeaturedWork() {
   return (
     <section id="featured" className="relative z-20 px-4 pt-6 pb-12">
       <div className="max-w-5xl mx-auto">
-        <p className="text-accent text-sm tracking-[0.3em] uppercase mb-4 text-center">أبرز الأعمال</p>
+        <h2 className="text-xl md:text-3xl font-bold text-foreground mb-5 text-center">أبرز أعمال تصاميم السوشيال ميديا</h2>
         <div className="grid grid-cols-3 gap-3 md:gap-6">
           {featured.map((item, i) => (
             <motion.a
