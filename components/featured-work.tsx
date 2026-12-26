@@ -12,7 +12,7 @@ const featured = [
 
 export function FeaturedWork() {
   return (
-    <section id="featured" className="relative px-4 pb-12 -mt-4">
+    <section id="featured" className="relative z-20 px-4 pt-6 pb-12">
       <div className="max-w-5xl mx-auto">
         <p className="text-accent text-sm tracking-[0.3em] uppercase mb-4 text-center">أبرز الأعمال</p>
         <div className="grid grid-cols-3 gap-3 md:gap-6">
@@ -23,7 +23,7 @@ export function FeaturedWork() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 + i * 0.12 }}
-              className="group block rounded-2xl overflow-hidden border border-foreground/15 bg-background/40 backdrop-blur"
+              className="group block rounded-2xl overflow-hidden border border-foreground/15 bg-background/90 backdrop-blur"
             >
               <div className="relative aspect-square overflow-hidden">
                 <Image
