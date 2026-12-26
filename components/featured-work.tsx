@@ -15,6 +15,7 @@ const featuredPosts: Item[] = [
 const featuredVideos: Item[] = [
   { title: 'فديو شركة الدبوس للتوزيع', kind: 'فديو إعلان', image: '/video/3.jpg', href: '#videos' },
   { title: 'فديو مجمع داماك', kind: 'فديو إعلان', image: '/video/1.jpg', href: '#videos' },
+  { title: 'موشن سياسي', kind: 'موشن جرافيك', image: '/video/7.jpg', href: '#videos' },
 ]
 
 function Strip({ title, items, cols, aspect, delay }: {
@@ -61,7 +62,7 @@ export function FeaturedWork() {
   return (
     <section id="featured" className="relative z-20 px-4 pt-6 pb-12 space-y-10">
       <Strip title="أبرز أعمال تصاميم السوشيال ميديا" items={featuredPosts} cols="grid-cols-3" aspect="aspect-square" delay={0.3} />
-      <Strip title="أبرز الفيديوهات" items={featuredVideos} cols="grid-cols-2" aspect="aspect-video" delay={0.6} />
+      <Strip title="أبرز الفيديوهات" items={featuredVideos} cols="grid-cols-3" aspect="aspect-[4/5]" delay={0.6} />
     </section>
   )
 }
