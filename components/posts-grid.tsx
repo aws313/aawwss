@@ -13,7 +13,6 @@ const posts = [
   { id: 5, title: 'أبراج دار العمران', likes: 1543, comments: 67, color: '#e8eefc', size: 'small', image: '/images/19.webp' },
   { id: 6, title: 'صيدلية فينكس', likes: 2189, comments: 92, color: '#1e3a8a', size: 'small', image: '/images/20.webp' },
   { id: 7, title: 'مملكة الهيبة للسفر والسياحة', likes: 3678, comments: 156, color: '#3b82f6', size: 'medium', image: '/images/21.webp' },
-  { id: 8, title: 'مجموعة المنار للبرمجيات', likes: 2901, comments: 111, color: '#e8eefc', size: 'large', image: '/images/22.webp' },
   { id: 9, title: 'شركة الشرق الأوسط', likes: 1987, comments: 78, color: '#1e3a8a', size: 'small', image: '/images/23.webp' },
   { id: 10, title: 'مجموعة رويال', likes: 4102, comments: 189, color: '#3b82f6', size: 'medium', image: '/images/24.webp' },
   { id: 11, title: 'شركة مربع السفر', likes: 2567, comments: 98, color: '#e8eefc', size: 'small', image: '/images/25.webp' },
