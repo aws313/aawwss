@@ -21,7 +21,12 @@ const posts = [
 ]
 
 // Each company image is a 3x3 collage; the nine tiles are cut into /images/posts/{id}-{0..8}.webp
-const tilesFor = (post: typeof posts[0]) => Array.from({ length: 9 }, (_, n) => `/images/posts/${post.id}-${n}.webp`)
+// Tiles taken off the site for a company (by tile number). 11: the airplane and handshake posts.
+const hiddenTiles: Record<number, number[]> = { 11: [1, 2] }
+const tilesFor = (post: typeof posts[0]) =>
+  Array.from({ length: 9 }, (_, n) => n)
+    .filter((n) => !(hiddenTiles[post.id] ?? []).includes(n))
+    .map((n) => `/images/posts/${post.id}-${n}.webp`)
 
 const boxStyles = `
   .company-box {
