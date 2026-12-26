@@ -4,12 +4,10 @@ import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import Image from 'next/image'
 import { TextReveal } from './page-transition'
-import { Palette, Clapperboard, Play, Printer, Pipette, Wand2, Globe, BrainCircuit, Video } from 'lucide-react'
+import { Palette, Printer, Pipette, Wand2, Globe, BrainCircuit, Video } from 'lucide-react'
 
 const skills: { label: string; icon: typeof Palette }[] = [
   { label: 'هويات بصرية', icon: Palette },
-  { label: 'تحرير فيديو', icon: Clapperboard },
-  { label: 'موشن جرافيك', icon: Play },
   { label: 'الطباعة', icon: Printer },
   { label: 'تصحيح الألوان', icon: Pipette },
   { label: 'المؤثرات البصرية', icon: Wand2 },
