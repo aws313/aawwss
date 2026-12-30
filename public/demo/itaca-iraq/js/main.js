@@ -121,20 +121,20 @@
 
   /* ---------- collections ---------- */
   var colls = [
-    { look: 'marble', id: 'statuario', sub: 'عروق طبيعية ولمعة فخمة' },
-    { look: 'stone', id: 'travertino', sub: 'ملمس الحجر ودفاه' },
-    { look: 'wood', id: 'rovere', sub: 'شكل الخشب وقوة السيراميك' },
-    { look: 'cement', id: 'ossido', sub: 'طابع مودرن وفني' },
-    { look: 'terrazzo', id: 'terrazzo', sub: 'حبيبات ملونة ومرحة' }
+    { look: 'marble', id: 'statuario', photo: 'marble-bathroom', sub: 'عروق طبيعية ولمعة فخمة' },
+    { look: 'stone', id: 'travertino', photo: 'stone-travertine', sub: 'ملمس الحجر ودفاه' },
+    { look: 'wood', id: 'rovere', photo: 'wood', sub: 'شكل الخشب وقوة السيراميك' },
+    { look: 'cement', id: 'cemento', photo: 'concrete', sub: 'طابع مودرن هادي' },
+    { look: 'terrazzo', id: 'terrazzo', photo: 'terrazzo', sub: 'حبيبات ملونة ومرحة' }
   ];
   var cg = $('#collGrid');
   colls.forEach(function (c, i) {
     var b = el('button', 'coll reveal');
     b.style.transitionDelay = (i * 70) + 'ms';
-    b.innerHTML = '<div class="coll-tex" style="background-color:' + byId[c.id].tex.base + '"></div><div class="coll-body"><i></i><h3>' + D.looks[c.look] + '</h3><small>' + c.sub + '</small></div>';
+    b.innerHTML = '<div class="coll-tex coll-photo" style="background-color:' + byId[c.id].tex.base + '"><img src="images/photos/' + c.photo + '.webp" alt="' + D.looks[c.look] + '" loading="lazy" width="736" height="1000"><span class="coll-swatch"></span></div><div class="coll-body"><i></i><h3>' + D.looks[c.look] + '</h3><small>' + c.sub + '</small></div>';
     b.addEventListener('click', function () { state.look = c.look; syncChips(); renderGrid(); $('#catalog').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
     cg.appendChild(b); watch(b);
-    lazy(b, function () { $('.coll-tex', b).style.backgroundImage = 'url(' + T.url(byId[c.id], 320) + ')'; });
+    lazy(b, function () { $('.coll-swatch', b).style.backgroundImage = 'url(' + T.url(byId[c.id], 320) + ')'; });
   });
 
   /* ---------- catalog ---------- */
