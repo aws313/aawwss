@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>إيتاكا للسيراميك | معرض السيراميك الإيطالي في العراق</title>
+<meta name="description" content="تصفح موديلات سيراميك إيتاكا: رخامي، حجري، خشبي وكونكريت، بالقياسات واللمعة، وشوف كل موديل داخل مساحتك قبل لا تختار.">
+<meta name="theme-color" content="#DC137B">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Outfit:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-disc"><img src="images/logo.svg" alt=""></div>
+</div>
+
+<div class="demo-pill" role="note">نموذج تجريبي مقترح، مو الموقع الرسمي لإيتاكا</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a href="#top" class="brand" aria-label="إيتاكا للسيراميك">
+      <img src="images/logo.svg" alt="" class="brand-disc">
+      <span class="brand-txt"><b>ITACA</b><small>إيتاكا للسيراميك</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#collections">المجموعات</a>
+      <a href="#catalog">الكتالوج</a>
+      <a href="#visualizer">شوفه بمساحتك</a>
+      <a href="#branches">فروعنا</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <a class="btn btn-pink hdr-cta" href="#contact">اطلب سعر</a>
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">an italian live <i></i> سيراميك إيطالي بالعراق</p>
+        <h1 class="reveal">بيتك يستاهل<br>الأفضل</h1>
+        <p class="tagbar reveal"><span>تصاميم فنية جديدة بإحساس ملموس</span></p>
+        <p class="lead reveal">تصفح موديلات إيتاكا بقياساتها ولمعتها الحقيقية، وشوف كل موديل داخل غرفتك قبل لا تزور المعرض.</p>
+        <div class="hero-btns reveal">
+          <a class="btn btn-pink" href="#catalog">تصفح الكتالوج</a>
+          <a class="btn btn-line" href="#visualizer">شوفه بمساحتك</a>
+        </div>
+      </div>
+      <div class="hero-art" id="heroArt">
+        <div class="slab-stage" id="slabStage">
+          <div class="slab" id="heroSlab">
+            <div class="slab-face" id="slabFace"></div>
+            <div class="slab-sheen"></div>
+            <div class="slab-edge"></div>
+          </div>
+          <div class="slab-shadow"></div>
+        </div>
+        <div class="hero-meta">
+          <div><small>الموديل</small><b id="heroName">Calacatta Oro</b></div>
+          <div><small>القياس</small><b id="heroSize">120×120</b></div>
+          <div><small>اللمعة</small><b id="heroFin">لامع</b></div>
+        </div>
+        <div class="hero-swatches" id="heroSw" aria-label="غيّر الموديل"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
+
+  <!-- ABOUT / STATS -->
+  <section class="about">
+    <div class="wrap about-in">
+      <div class="about-text">
+        <p class="kick reveal">من إيطاليا لبيتك</p>
+        <h2 class="reveal">وحدة من أكبر شركات تصنيع السيراميك بالعالم</h2>
+        <p class="reveal" id="aboutTxt"></p>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section class="collections" id="collections">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kick reveal">المجموعات</p>
+        <h2 class="reveal">اختار الإحساس قبل الموديل</h2>
+        <p class="sec-sub reveal">كل مجموعة إلها طابع. دوس على وحدة وتنتقل للكتالوج مفلتر عليها.</p>
+      </div>
+      <div class="coll-grid" id="collGrid"></div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section class="catalog" id="catalog">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kick reveal">الكتالوج</p>
+        <h2 class="reveal">كل موديل بتفاصيله</h2>
+        <p class="sec-sub reveal">فلتر حسب المكان والمظهر والقياس واللمعة، وافتح أي موديل حتى تقربه وتشوفه بغرفة.</p>
+      </div>
+      <div class="filters" id="filters">
+        <div class="f-row">
+          <span class="f-lbl">المكان</span>
+          <div class="chips" data-key="use"></div>
+        </div>
+        <div class="f-row">
+          <span class="f-lbl">المظهر</span>
+          <div class="chips" data-key="look"></div>
+        </div>
+        <div class="f-row">
+          <span class="f-lbl">القياس</span>
+          <div class="chips" data-key="size"></div>
+        </div>
+        <div class="f-row">
+          <span class="f-lbl">اللمعة</span>
+          <div class="chips" data-key="finish"></div>
+        </div>
+        <div class="f-foot">
+          <label class="search"><input type="search" id="q" placeholder="ابحث باسم الموديل"></label>
+          <span class="count" id="count"></span>
+          <button class="link-btn" id="reset">مسح الفلاتر</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>ماكو موديل يطابق هالفلاتر. جرب تشيل فلتر.</p>
+      <p class="demo-note">أسماء الموديلات والمواصفات بهالنموذج أمثلة، وتتبدل بكتالوج إيتاكا الحقيقي.</p>
+    </div>
+  </section>
+
+  <!-- VISUALIZER -->
+  <section class="visual" id="visualizer">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kick reveal">شوفه بمساحتك</p>
+        <h2 class="reveal">موديل واحد بأكثر من رؤية</h2>
+        <p class="sec-sub reveal">شلون ممكن يعيش نفس الموديل بأكثر من مساحة؟ غيّر الغرفة والموديل وطريقة التركيب وشوف الفرق.</p>
+      </div>
+      <div class="viz">
+        <div class="viz-stage">
+          <div class="scene" id="vizScene"></div>
+          <div class="viz-caption" id="vizCap"></div>
+        </div>
+        <aside class="viz-panel">
+          <div class="vp-group">
+            <span class="vp-lbl">الغرفة</span>
+            <div class="seg" id="vRoom">
+              <button data-v="living" class="on">صالة</button>
+              <button data-v="bath">حمام</button>
+              <button data-v="kitchen">مطبخ</button>
+            </div>
+          </div>
+          <div class="vp-group">
+            <span class="vp-lbl">الموديل</span>
+            <div class="sw-row" id="vTile"></div>
+          </div>
+          <div class="vp-group">
+            <span class="vp-lbl">القياس</span>
+            <div class="seg seg-wrap" id="vSize"></div>
+          </div>
+          <div class="vp-group">
+            <span class="vp-lbl">طريقة التركيب</span>
+            <div class="seg" id="vLay">
+              <button data-v="straight" class="on">مستقيم</button>
+              <button data-v="offset">متداخل</button>
+            </div>
+          </div>
+          <div class="vp-group">
+            <span class="vp-lbl">لون الترويبة</span>
+            <div class="seg" id="vGrout">
+              <button data-v="#e6e0d6" class="on">فاتح</button>
+              <button data-v="#9c968e">رمادي</button>
+              <button data-v="#3a3734">غامق</button>
+            </div>
+          </div>
+          <div class="vp-group">
+            <span class="vp-lbl">اللمعة</span>
+            <div class="seg" id="vFin">
+              <button data-v="gloss" class="on">لامع</button>
+              <button data-v="matte">مطفي</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOSS VS MATTE -->
+  <section class="compare">
+    <div class="wrap compare-in">
+      <div class="cmp-text">
+        <p class="kick reveal">تطبيق إحساس بالاتساع</p>
+        <h2 class="reveal">لامع لو مطفي؟</h2>
+        <p class="reveal">اسحب الخط وشوف نفس الأرضية بالحالتين. اللامع يرجّع الضوء فتحس المساحة أوسع وأعلى، والمطفي أهدأ وأأمن للحمام والمطبخ.</p>
+        <ul class="ticks reveal">
+          <li><b>لامع:</b> للصالات والممرات والجدران الكبيرة.</li>
+          <li><b>مطفي:</b> للحمامات والمداخل والأماكن المفتوحة.</li>
+          <li><b>ساتان:</b> لمعة خفيفة تجمع الثنين.</li>
+        </ul>
+      </div>
+      <div class="cmp-box" id="cmpBox">
+        <div class="scene cmp-a" id="cmpA"></div>
+        <div class="scene cmp-b" id="cmpB"></div>
+        <div class="cmp-handle" id="cmpHandle" role="slider" tabindex="0" aria-label="قارن اللامع والمطفي" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+        <span class="cmp-tag cmp-tag-a">لامع</span>
+        <span class="cmp-tag cmp-tag-b">مطفي</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="steps">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kick reveal">من الفكرة للتركيب</p>
+        <h2 class="reveal">أربع خطوات وتختار صح</h2>
+      </div>
+      <ol class="step-list">
+        <li class="reveal"><span>01</span><h3>اختار من الموقع</h3><p>فلتر الكتالوج وحفظ الموديلات اللي عجبتك.</p></li>
+        <li class="reveal"><span>02</span><h3>احسب الكمية</h3><p>اكتب المساحة، والحاسبة تطلعلك عدد الكراتين ويا الاحتياط.</p></li>
+        <li class="reveal"><span>03</span><h3>شوفه بالفرع</h3><p>تعال لأقرب فرع وشوف القطعة بحجمها الحقيقي وتلمسها بإيدك.</p></li>
+        <li class="reveal"><span>04</span><h3>استلم بيتك</h3><p>نرتبلك الطلب والتوصيل، وبيتك يطلع مثل ما تخيلته.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- BRANCHES -->
+  <section class="branches" id="branches">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kick reveal">فروعنا</p>
+        <h2 class="reveal">تسع فروع، وحدة منها قريبة عليك</h2>
+        <p class="sec-sub reveal">زور أقرب فرع حتى تشوف الموديلات بالحجم الحقيقي.</p>
+      </div>
+      <div class="br-grid" id="brGrid"></div>
+      <p class="demo-note">زر الخريطة يفتح بحث عام باسم الفرع، ويتبدل بموقع الفرع الدقيق.</p>
+    </div>
+  </section>
+
+  <!-- FAQ + CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-in">
+      <div class="faq">
+        <p class="kick reveal">أسئلة تتكرر</p>
+        <h2 class="reveal">قبل لا تسأل</h2>
+        <div id="faq"></div>
+      </div>
+      <form class="form" id="form" novalidate>
+        <h3>اطلب سعر أو استشارة</h3>
+        <p class="form-sub">نجهزلك الرسالة، وتدزها إلنا على إنستغرام بضغطة.</p>
+        <label>الاسم<input name="name" required autocomplete="name"></label>
+        <div class="two">
+          <label>الفرع الأقرب<select name="branch" id="fBranch"></select></label>
+          <label>المساحة (م²)<input name="area" inputmode="decimal" placeholder="مثلاً 40"></label>
+        </div>
+        <label>الموديل<select name="tile" id="fTile"></select></label>
+        <label>ملاحظة<textarea name="note" rows="3" placeholder="مثلاً: أرضية صالة ويا حمام"></textarea></label>
+        <div class="form-btns">
+          <button type="submit" class="btn btn-pink" data-to="ig">جهّز الرسالة ودزها بالإنستغرام</button>
+          <button type="submit" class="btn btn-line" data-to="wa" id="waBtn" hidden>واتساب</button>
+        </div>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand">
+      <img src="images/logo.svg" alt="إيتاكا" class="ftr-disc">
+      <p>بيتك يستاهل الأفضل.<br>جمال ينلمس، وأقل بالسعر.</p>
+    </div>
+    <div class="ftr-links" id="social"></div>
+    <p class="ftr-copy">© إيتاكا للسيراميك، العراق. نموذج تجريبي مقترح للعرض.</p>
+  </div>
+</footer>
+
+<!-- TILE DETAIL -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="x" data-close aria-label="إغلاق">×</button>
+    <div class="m-grid">
+      <div class="m-view">
+        <div class="zoom" id="zoom">
+          <div class="zoom-img" id="zoomImg"></div>
+          <div class="zoom-gloss" id="zoomGloss"></div>
+          <div class="lens" id="lens"></div>
+          <span class="zoom-hint">مرر أو اسحب حتى تقرّب الخامة</span>
+        </div>
+        <div class="m-rooms">
+          <div class="seg" id="mRoom">
+            <button data-v="tile" class="on">القطعة</button>
+            <button data-v="living">صالة</button>
+            <button data-v="bath">حمام</button>
+            <button data-v="kitchen">مطبخ</button>
+          </div>
+        </div>
+        <div class="scene m-scene" id="mScene" hidden></div>
+      </div>
+      <div class="m-info">
+        <p class="kick" id="mLine"></p>
+        <h3 id="mTitle"></h3>
+        <p class="m-ar" id="mAr"></p>
+        <p class="m-note" id="mNote"></p>
+        <div class="m-opt">
+          <span class="vp-lbl">القياس (سم)</span>
+          <div class="seg seg-wrap" id="mSize"></div>
+          <div class="ratio"><i id="mRatio"></i><small id="mRatioTxt"></small></div>
+        </div>
+        <div class="m-opt">
+          <span class="vp-lbl">اللمعة</span>
+          <div class="seg" id="mFin"></div>
+        </div>
+        <table class="specs" id="mSpecs"></table>
+        <div class="calc">
+          <span class="vp-lbl">حاسبة الكمية</span>
+          <div class="calc-row">
+            <label><input id="calcIn" inputmode="decimal" placeholder="المساحة م²"></label>
+            <output id="calcOut">اكتب المساحة</output>
+          </div>
+        </div>
+        <div class="m-btns">
+          <button class="btn btn-pink" id="mAsk">اسأل عن السعر</button>
+          <button class="btn btn-line" id="mViz">جربه بالغرفة الكبيرة</button>
+        </div>
+        <p class="demo-note">المواصفات أمثلة تجريبية.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/data.js"></script>
+<script src="js/tiles.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
