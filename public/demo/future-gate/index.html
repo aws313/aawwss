@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>بوابة المستقبل | Future Gate Real Estate</title>
+<meta name="description" content="بوابة المستقبل للتسويق العقاري: مبيعات عقارية وخدمات استثمار ببغداد. أبراج الحياة، أبراج الفاخر، مدينة المستقبل، داماك هيلز بغداد والمزيد. الخط الساخن 6367.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/logo-badge.png">
+<meta name="theme-color" content="#0a1b33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/config.js"></script>
+<script src="js/scenes.js"></script>
+</head>
+<body class="is-loading">
+
+<!-- شاشة البداية: البوابة تنفتح -->
+<div id="loader" aria-hidden="true">
+  <div class="gate gate-a"></div><div class="gate gate-b"></div>
+  <div class="ld-in">
+    <img class="ld-mark" data-logo-light alt="">
+    <span class="ld-name" data-t="name"></span>
+    <span class="ld-sub">REAL ESTATE</span>
+    <span class="ld-bar"><i></i></span>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#home" aria-label="Future Gate">
+      <img data-logo-light alt="" width="34" height="39">
+      <span class="brand-t"><b data-t="name"></b><small>REAL ESTATE</small></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="menu">
+      <a href="#projects" data-i="nav.projects"></a>
+      <a href="#awards" data-i="nav.awards"></a>
+      <a href="#journey" data-i="nav.journey"></a>
+      <a href="#why" data-i="nav.why"></a>
+      <a href="#contact" data-i="nav.contact"></a>
+      <a class="btn btn-gold menu-cta" href="#register" data-i="cta.register"></a>
+    </nav>
+    <div class="top-act">
+      <button class="lang" id="lang" type="button" aria-label="Language"><span data-i="lang"></span></button>
+      <a class="btn btn-gold cta" href="#register" data-i="cta.register"></a>
+      <button class="burger" id="burger" type="button" aria-label="menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- الواجهة -->
+  <section class="hero" id="home">
+    <div class="hero-sky" id="hero-sky">
+      <div class="h-stars"></div>
+      <div class="h-moon"></div>
+      <div class="h-layer" data-depth="0.12" id="sky-0"></div>
+      <div class="h-layer" data-depth="0.28" id="sky-1"></div>
+      <div class="h-layer" data-depth="0.5" id="sky-2"></div>
+      <div class="h-fog"></div>
+    </div>
+    <div class="wrap hero-in">
+      <span class="kick gold" data-t="hero.kicker"></span>
+      <h1 id="hero-title" class="split"></h1>
+      <p class="lead" data-t="hero.text"></p>
+      <div class="hero-btns">
+        <a class="btn btn-gold big" href="#projects" data-i="cta.explore"></a>
+        <a class="btn btn-glass big" href="#register" data-i="cta.visit"></a>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <a class="scroll-hint" href="#awards" aria-label="scroll"><i></i></a>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="mq" id="marquee"></div></div>
+
+  <!-- الجوائز -->
+  <section class="awards" id="awards">
+    <div class="wrap">
+      <div class="sec-head center" data-rv>
+        <span class="aw-badge"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/></svg><span data-i="awards.kick"></span></span>
+        <h2 class="aw-title" data-i="awards.title"></h2>
+        <p class="lead aw-lead" data-i="awards.text"></p>
+      </div>
+      <div class="aw-grid" id="awards-list"></div>
+    </div>
+  </section>
+
+  <!-- المشاريع -->
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <div class="sec-head row" data-rv>
+        <div><span class="kick" data-i="projects.kick"></span><h2 data-i="projects.title"></h2></div>
+        <div class="chips" id="filters" role="group"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="src-note" data-i="projects.note"></p>
+    </div>
+  </section>
+
+  <!-- رحلة الزبون (تتحرك مع السكرول) -->
+  <section class="journey" id="journey">
+    <div class="j-pin">
+      <div class="wrap j-grid">
+        <div class="j-txt">
+          <span class="kick gold" data-i="journey.kick"></span>
+          <h2 data-i="journey.title"></h2>
+          <ol class="j-steps" id="j-steps"></ol>
+        </div>
+        <div class="j-stage" id="j-stage">
+          <div class="j-slides" id="j-slides"></div>
+          <div class="j-key"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="32" r="12" fill="none" stroke="currentColor" stroke-width="5"/><path d="M32 32h26M48 32v9M56 32v6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <span class="j-num" id="j-num">01</span>
+        </div>
+      </div>
+      <span class="j-bar"><i id="j-bar"></i></span>
+    </div>
+  </section>
+
+  <!-- ليش البوابة -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="sec-head center" data-rv><span class="kick" data-i="why.kick"></span><h2 data-i="why.title"></h2></div>
+      <div class="why-grid" id="why-list"></div>
+    </div>
+  </section>
+
+  <!-- مباع بالكامل -->
+  <section class="sold" id="sold">
+    <div class="wrap sold-grid">
+      <div data-rv>
+        <span class="sold-stamp" data-i="sold.kick"></span>
+        <h2 class="sold-title" data-i="sold.title"></h2>
+        <p class="lead" data-i="sold.text"></p>
+      </div>
+      <div class="sold-list" id="sold-list"></div>
+    </div>
+  </section>
+
+  <!-- للعراقيين بالخارج -->
+  <section class="abroad">
+    <div class="wrap ab-in" data-rv>
+      <div class="ab-route" id="ab-route"></div>
+      <div>
+        <span class="kick gold" data-i="abroad.kick"></span>
+        <h2 data-t="abroad.title"></h2>
+        <p class="lead" data-t="abroad.text"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- تسجيل الاهتمام -->
+  <section class="register" id="register">
+    <div class="wrap reg-grid">
+      <div class="reg-txt" data-rv>
+        <span class="kick gold" data-i="reg.kick"></span>
+        <h2 data-i="reg.title"></h2>
+        <p class="lead" data-i="reg.text"></p>
+        <div class="reg-quick" id="reg-quick"></div>
+      </div>
+      <div class="reg-card" data-rv>
+        <form id="reg-form" novalidate>
+          <div class="fld"><label for="f-name" data-i="f.name"></label><input id="f-name" name="name" autocomplete="name"><small data-i="f.nameErr"></small></div>
+          <div class="fld"><label for="f-phone" data-i="f.phone"></label><input id="f-phone" name="tel" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="07xx xxx xxxx"><small data-i="f.phoneErr"></small></div>
+          <div class="fld full"><label for="f-project" data-i="f.project"></label><select id="f-project" name="project"></select></div>
+          <div class="fld"><label for="f-unit" data-i="f.unit"></label><select id="f-unit" name="unit"></select></div>
+          <div class="fld"><label for="f-pay" data-i="f.pay"></label><select id="f-pay" name="pay"></select></div>
+          <div class="fld full"><label for="f-notes" data-i="f.notes"></label><textarea id="f-notes" name="notes" rows="3"></textarea></div>
+          <label class="chk full"><input type="checkbox" id="f-visit" name="visit"><span data-i="f.visit"></span></label>
+          <button class="btn btn-gold full big" type="submit" data-i="f.submit"></button>
+        </form>
+        <div id="reg-done" class="reg-done" hidden tabindex="-1">
+          <span class="done-ic"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+          <h3 data-i="done.title"></h3>
+          <p id="done-hint"></p>
+          <pre id="reg-msg"></pre>
+          <a class="btn btn-gold full" id="reg-send" href="#" target="_blank" rel="noopener"></a>
+          <div class="done-row"><button type="button" class="link" id="reg-copy" data-i="done.copy"></button><button type="button" class="link" id="reg-again" data-i="done.edit"></button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الأسئلة -->
+  <section class="faq" id="faq">
+    <div class="wrap faq-grid">
+      <div data-rv><span class="kick" data-i="faq.kick"></span><h2 data-i="faq.title"></h2></div>
+      <div class="faq-list" id="faq-list" data-rv></div>
+    </div>
+  </section>
+
+  <!-- التواصل -->
+  <section class="contact" id="contact">
+    <div class="wrap ct-grid">
+      <div data-rv>
+        <span class="kick gold" data-i="contact.kick"></span>
+        <h2 data-i="contact.title"></h2>
+        <a class="btn btn-gold" id="map-link" href="#" target="_blank" rel="noopener" data-i="contact.map"></a>
+        <div class="social" data-social></div>
+      </div>
+      <div class="cards" id="contact-cards" data-rv></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand"><img data-logo-light alt="" width="54" height="62"><div><b data-t="nameFull"></b><p data-t="hero.kicker"></p></div></div>
+    <nav class="foot-nav" aria-label="links"><a href="#projects" data-i="nav.projects"></a><a href="#awards" data-i="nav.awards"></a><a href="#register" data-i="cta.register"></a><a href="#contact" data-i="nav.contact"></a></nav>
+    <div class="social" data-social></div>
+  </div>
+  <div class="wrap foot-b"><span>© <span id="year"></span> <span data-t="nameFull"></span></span><span class="demo-note" data-i="demo"></span></div>
+</footer>
+
+<a class="float-msg" id="float-msg" href="#" target="_blank" rel="noopener"></a>
+<span class="demo-pill" id="demo-pill" data-i="demoPill"></span>
+
+<!-- تفاصيل المشروع -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="m-title">
+  <div class="m-back" data-close></div>
+  <div class="m-box">
+    <button type="button" class="m-x" data-close aria-label="close">&times;</button>
+    <div class="m-media" id="m-media"></div>
+    <div class="m-body">
+      <span class="kick" id="m-type"></span>
+      <h3 id="m-title"></h3>
+      <p class="m-place" id="m-place"></p>
+      <p id="m-desc"></p>
+      <ul class="m-facts" id="m-facts"></ul>
+      <dl class="m-meta" id="m-meta"></dl>
+      <div class="m-btns"><a class="btn btn-gold" id="m-reg" href="#register" data-i="cta.interest"></a><a class="btn btn-line" id="m-msg" href="#" target="_blank" rel="noopener" data-i="cta.ask"></a></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
