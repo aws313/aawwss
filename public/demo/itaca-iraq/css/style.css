@@ -537,3 +537,36 @@ body.ready .loader { opacity: 0; visibility: hidden; }
 .filters .link-btn { color: #ff8cc6; }
 .cmp-tag { background: var(--pink); }
 .branches { background: linear-gradient(180deg, var(--paper), var(--pink-soft)); }
+
+/* ================= v3: hero back to white, true tile colours ================= */
+.hero { background: linear-gradient(180deg, #fff, var(--cream) 90%); color: var(--ink); }
+.hero::before { background: radial-gradient(45% 55% at 22% 40%, rgba(220, 19, 123, .07), transparent 70%); }
+.hero .eyebrow { color: var(--muted); }
+.hero .eyebrow i { background: var(--pink); }
+.hero .tagbar span { background: var(--pink); color: #fff; box-shadow: 0 14px 30px -16px rgba(220, 19, 123, .7); }
+.hero .lead { color: var(--ink-2); }
+.hero .btn-pink { background: var(--pink); color: #fff; box-shadow: 0 14px 30px -14px rgba(220, 19, 123, .7); }
+.hero .btn-pink:hover { background: var(--pink-d); color: #fff; }
+.hero .btn-line { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.hero .btn-line:hover { background: var(--ink); color: #fff; }
+.hdr:not(.solid) .nav a, .hdr:not(.solid) .brand-txt b { color: var(--ink); }
+.hdr:not(.solid) .brand-txt small { color: var(--muted); }
+.hdr:not(.solid) .nav a::after { background: var(--pink); }
+.hdr:not(.solid) .hdr-cta { background: var(--pink); color: #fff; box-shadow: 0 14px 30px -14px rgba(220, 19, 123, .7); }
+.hdr:not(.solid) .burger { background: var(--ink); }
+.hdr:not(.solid) .burger span { background: #fff; }
+.brand-disc { box-shadow: none; }
+.aurora { display: none; }
+.ring { border-color: rgba(220, 19, 123, .22); }
+.ring::before { background: var(--pink); box-shadow: 0 0 14px rgba(220, 19, 123, .6); }
+.hero-meta div { background: #fff; border: 1px solid var(--line); backdrop-filter: none; box-shadow: 0 10px 24px -18px rgba(40, 20, 30, .35); }
+.hero-meta small { color: var(--muted); }
+.hero-meta b { color: var(--ink); }
+.hero .swatch { border-color: #fff; box-shadow: 0 0 0 1px var(--line), 0 6px 14px -8px rgba(40, 20, 30, .45); }
+.hero .swatch.on { box-shadow: 0 0 0 2.5px var(--pink), 0 8px 18px -8px rgba(40, 20, 30, .5); }
+.slab-face { box-shadow: 0 50px 80px -34px rgba(40, 20, 30, .55), 0 0 0 1px rgba(0, 0, 0, .04); }
+.slab-shadow { background: radial-gradient(rgba(40, 20, 30, .38), transparent 70%); }
+/* soft studio light on the slab, no colour cast */
+.slab-sheen { background: linear-gradient(160deg, rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, .10) 100%); }
+/* never fade the hero art while scrolling */
+.hero-art { animation: none !important; opacity: 1 !important; transform: none !important; }
