@@ -66,10 +66,7 @@
     var src = document.createElement('canvas'); src.width = W; src.height = H;
     FN[id](src.getContext('2d'), W, H);
     var km = window.Carpet.knotMap(src, knots);
-    var out = document.createElement('canvas'); var cell = Math.max(3, Math.round(W / knots));
-    out.width = km.w * cell; out.height = km.h * cell;
-    window.Carpet.drawKnots(out.getContext('2d'), km, 0, 0, km.w, km.h, cell, 0, 0);
-    return out;
+    return window.Carpet.wovenFast(km, Math.max(3, Math.round(W / knots)));
   }
   window.Art = { tableau: tableau };
 })();

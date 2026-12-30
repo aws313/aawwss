@@ -5,7 +5,12 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var DPR = Math.min(window.devicePixelRatio || 1, 1.75);
+  var small = window.innerWidth < 760;
+  var DPR = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.6);
+  function whenNear(el, fn, margin) {
+    var ob = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ob.disconnect(); fn(); } }, { rootMargin: margin || '400px 0px' });
+    ob.observe(el);
+  }
   function ar(n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
   function arN(n) { return ar(Math.round(n).toLocaleString('en-US')).replace(/,/g, '٬'); }
   function wa(text) { return 'https://wa.me/' + S.whatsapp + (text ? '?text=' + encodeURIComponent(text) : ''); }
@@ -16,6 +21,11 @@
   function carpet(item, w) {
     var key = item.id + '@' + w;
     if (!cache[key]) cache[key] = C.render({ w: w, h: Math.round(w * 1.5), design: item.design, pal: item.pal, seed: item.seed, silk: item.silk });
+    return cache[key];
+  }
+  function carpetCpu(item, w) {
+    var key = 'cpu:' + item.id + '@' + w;
+    if (!cache[key]) cache[key] = C.render({ w: w, h: Math.round(w * 1.5), design: item.design, pal: item.pal, seed: item.seed, silk: item.silk, cpu: true });
     return cache[key];
   }
   function copyTo(cv, src, w, h) { cv.width = w; cv.height = h; var c = cv.getContext('2d'); c.drawImage(src, 0, 0, w, h); return c; }
@@ -125,23 +135,20 @@
     });
     filters.appendChild(b);
   });
-  var cardQueue = [];
   S.carpets.forEach(function (it, i) {
     var a = document.createElement('button'); a.type = 'button'; a.className = 'card rv'; a.dataset.cat = it.cat; a.style.setProperty('--d', ((i % 4) * 0.08) + 's');
     a.innerHTML = '<div class="card-media"><div class="fringe top"></div><canvas></canvas><div class="fringe bot"></div><span class="roll"></span></div>' +
       '<div class="card-txt"><h3>' + it.name + '</h3><p class="en">' + it.en + '</p><div class="chips"><span>' + ar(it.reed) + ' شانه</span><span>' + it.sizes.map(function (s) { return ar(s); }).join(' · ') + '</span></div></div>';
     a.addEventListener('click', function () { openModal(it); });
     grid.appendChild(a); watch(a);
-    cardQueue.push([a.querySelector('canvas'), it]);
+    (function (cv) {
+      whenNear(a, function () {
+        var w = Math.round((cv.clientWidth || 260) * DPR);
+        if (it.img) { var im = new Image(); im.onload = function () { copyTo(cv, im, w, Math.round(w * 1.5)); }; im.src = it.img; }
+        else setTimeout(function () { copyTo(cv, carpet(it, w), w, Math.round(w * 1.5)); }, 0);
+      }, '300px 0px');
+    })(a.querySelector('canvas'));
   });
-  function drawCards() {
-    var job = cardQueue.shift(); if (!job) return;
-    var cv = job[0], it = job[1], w = Math.round((cv.clientWidth || 260) * DPR);
-    if (it.img) { var im = new Image(); im.onload = function () { copyTo(cv, im, w, Math.round(w * 1.5)); }; im.src = it.img; }
-    else copyTo(cv, carpet(it, w), w, Math.round(w * 1.5));
-    if (window.requestIdleCallback) requestIdleCallback(drawCards, { timeout: 250 }); else setTimeout(drawCards, 30);
-  }
-  setTimeout(drawCards, 300);
 
   /* نافذة التفاصيل */
   var modal = $('#modal'), current = null;
@@ -162,18 +169,19 @@
   $('#mRoom').addEventListener('click', function () { closeModal(); setRug(current); $('#room').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
 
   /* قرّب للعقدة + القلب */
-  (function () {
+  whenNear($('#closer'), function () {
     var it = byId('aaj-kashan'), front = $('#zoomSrc'), back = $('#backCv'), lens = $('#lens'), lc = $('#lensCv').getContext('2d');
     var stage = $('.flip .front');
-    var w = Math.round((front.clientWidth || 420) * DPR), src = carpet(it, w);
+    var w = Math.round((front.clientWidth || 420) * DPR), src = carpetCpu(it, w);
     copyTo(front, src, w, Math.round(w * 1.5));
-    var km = C.knotMap(src, 220);
-    // الظهر: عقد مقلوبة
-    var cell = Math.max(2, Math.round(w / km.w));
-    back.width = km.w * cell; back.height = km.h * cell;
-    var bc = back.getContext('2d'); bc.save(); bc.translate(back.width, 0); bc.scale(-1, 1);
-    C.drawKnots(bc, km, 0, 0, km.w, km.h, cell, 0, 0); bc.restore();
-    bc.fillStyle = 'rgba(0,0,0,.12)'; for (var y = 0; y < back.height; y += cell * 2) bc.fillRect(0, y, back.width, 1);
+    var km = C.knotMap(src, 220), backDone = false;
+    // الظهر: عقد مقلوبة، ترسم أول ما تنقلب
+    function drawBack() {
+      if (backDone) return; backDone = true;
+      var woven = C.wovenFast(km, Math.max(2, Math.round(w / km.w)));
+      back.width = woven.width; back.height = woven.height;
+      var bc = back.getContext('2d'); bc.translate(back.width, 0); bc.scale(-1, 1); bc.drawImage(woven, 0, 0);
+    }
     function lensAt(fx, fy) {
       var r = stage.getBoundingClientRect();
       var px = Math.max(0, Math.min(1, fx)), py = Math.max(0, Math.min(1, fy));
@@ -192,17 +200,17 @@
     }
     stage.addEventListener('pointermove', move);
     stage.addEventListener('pointerdown', function (e) { move(e); });
-    stage.style.touchAction = 'none';
     $('#flipBtn').addEventListener('click', function () {
+      drawBack();
       var f = $('#flip').classList.toggle('flipped');
       this.textContent = f ? 'رجّعها للوجه' : 'اقلب السجادة';
     });
-  })();
+  });
 
   /* الشانه */
-  (function () {
+  whenNear($('#density'), function () {
     var cv = $('#densityCv'), c = cv.getContext('2d'), box = $('#grades'), info = $('#gradeInfo');
-    var src = carpet(S.carpets[0], 700), kms = {};
+    var src = carpetCpu(S.carpets[0], small ? 520 : 700), kms = {};
     function show(g) {
       var size = 460, cols = Math.ceil(size / g.cell);
       var kw = Math.round(cols / 0.42);
@@ -220,12 +228,12 @@
       box.appendChild(b);
       if (i === S.grades.length - 1) { b.classList.add('on'); show(g); }
     });
-  })();
+  });
 
   /* بغرفتك */
   var rug = $('#roomRug'), roomCv = $('#roomCv');
   function setRug(it) {
-    var w = Math.round(420 * DPR), src = carpet(it, w);
+    var w = Math.round((small ? 300 : 420) * DPR), src = carpet(it, w);
     roomCv.width = Math.round(w * 1.5); roomCv.height = w;
     var c = roomCv.getContext('2d'); c.save(); c.translate(roomCv.width, 0); c.rotate(Math.PI / 2); c.drawImage(src, 0, 0); c.restore();
     $$('#roomPicks button').forEach(function (b) { b.classList.toggle('on', b.dataset.id === it.id); });
@@ -237,7 +245,7 @@
     var s = document.createElement('span'); s.textContent = it.name; b.appendChild(s);
     b.addEventListener('click', function () { setRug(it); });
     $('#roomPicks').appendChild(b);
-    setTimeout(function () { copyTo(cv, carpet(it, Math.round(64 * DPR)), Math.round(64 * DPR), Math.round(96 * DPR)); }, 900);
+    whenNear($('#room'), function () { setTimeout(function () { copyTo(cv, carpet(it, Math.round(64 * DPR)), Math.round(64 * DPR), Math.round(96 * DPR)); }, 60); }, '200px 0px');
   });
   $$('#roomSizes button').forEach(function (b) {
     b.addEventListener('click', function () { $$('#roomSizes button').forEach(function (x) { x.classList.toggle('on', x === b); }); rug.style.setProperty('--s', b.dataset.s); });

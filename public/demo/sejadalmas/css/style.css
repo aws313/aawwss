@@ -383,3 +383,7 @@ body:not(.is-loading) .hero-txt .ln:nth-child(3) { animation-delay: .24s; }
 /* العناوين الصغيرة بخط أوضح */
 .eyebrow, .c-list span, .ask label, .m-specs dt, .closer-specs dt, .filters button, .gi span, .back-tag { font-family: var(--fb); font-weight: 600; }
 .eyebrow { font-size: 15px; }
+
+/* النافذة المخفية ما تغطي الصفحة */
+.modal[hidden] { display: none !important; }
+.flip .front { touch-action: pan-y; }

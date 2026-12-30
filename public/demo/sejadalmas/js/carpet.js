@@ -279,7 +279,7 @@
   function render(opts) {
     var W = opts.w, H = opts.h, p = PAL[opts.pal] || PAL.royal, r = rng(opts.seed || 3);
     var cv = opts.canvas || document.createElement('canvas'); cv.width = W; cv.height = H;
-    var c = cv.getContext('2d');
+    var c = cv.getContext('2d', opts.cpu ? { willReadFrequently: true } : undefined);
     var u = Math.min(W, H) / 220;
     var b = Math.min(W, H) * 0.13;
     var f = drawBorder(c, W, H, p, b, u);
@@ -322,15 +322,18 @@
   function knotMap(src, kw) {
     var kh = Math.round(kw * src.height / src.width);
     var cv = document.createElement('canvas'); cv.width = kw; cv.height = kh;
-    var c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(src, 0, 0, kw, kh);
-    return { canvas: cv, w: kw, h: kh, data: c.getImageData(0, 0, kw, kh).data };
+    var c = cv.getContext('2d', { willReadFrequently: true }); c.imageSmoothingQuality = 'high'; c.drawImage(src, 0, 0, kw, kh);
+    var km = { canvas: cv, w: kw, h: kh, _d: null };
+    // ألوان العقد تنقرى بس لما نحتاجها (العدسة والشانه)
+    Object.defineProperty(km, 'data', { get: function () { if (!km._d) km._d = c.getImageData(0, 0, kw, kh).data; return km._d; } });
+    return km;
   }
   /* يرسم العقد مكبّرة: كل عقدة شكل منفوخ بظل */
   function drawKnots(ctx, km, sx, sy, cols, rows, cell, ox, oy) {
-    ox = ox || 0; oy = oy || 0;
+    ox = ox || 0; oy = oy || 0; var data = km.data;
     for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
       var x = Math.min(km.w - 1, Math.max(0, Math.floor(sx + i))), y = Math.min(km.h - 1, Math.max(0, Math.floor(sy + j)));
-      var k = (y * km.w + x) * 4, rr = km.data[k], gg = km.data[k + 1], bb = km.data[k + 2];
+      var k = (y * km.w + x) * 4, rr = data[k], gg = data[k + 1], bb = data[k + 2];
       var px = ox + i * cell, py = oy + j * cell;
       ctx.fillStyle = 'rgb(' + (rr * 0.55 | 0) + ',' + (gg * 0.55 | 0) + ',' + (bb * 0.55 | 0) + ')';
       ctx.fillRect(px, py, cell, cell);
@@ -345,5 +348,21 @@
     }
   }
 
-  window.Carpet = { render: render, band: band, knotMap: knotMap, drawKnots: drawKnots, PAL: PAL, rng: rng, rosette: rosette, leaf: leaf };
+  /* نسخة سريعة: العقد ككتل مع ظل جاهز، بدل رسم كل عقدة لوحدها */
+  function wovenFast(km, cell) {
+    var out = document.createElement('canvas'); out.width = km.w * cell; out.height = km.h * cell;
+    var c = out.getContext('2d'); c.imageSmoothingEnabled = false;
+    c.drawImage(km.canvas, 0, 0, out.width, out.height);
+    var t = document.createElement('canvas'); t.width = cell; t.height = cell;
+    var q = t.getContext('2d');
+    q.fillStyle = 'rgba(0,0,0,0.28)'; q.fillRect(0, 0, cell, cell);
+    q.globalCompositeOperation = 'destination-out';
+    q.beginPath(); q.ellipse(cell * 0.3, cell * 0.5, cell * 0.27, cell * 0.46, 0.25, 0, TAU); q.ellipse(cell * 0.7, cell * 0.5, cell * 0.27, cell * 0.46, -0.25, 0, TAU); q.fill();
+    q.globalCompositeOperation = 'source-over';
+    q.fillStyle = 'rgba(255,255,255,0.14)'; q.fillRect(cell * 0.2, cell * 0.18, Math.max(1, cell * 0.16), cell * 0.3); q.fillRect(cell * 0.62, cell * 0.18, Math.max(1, cell * 0.16), cell * 0.3);
+    c.fillStyle = c.createPattern(t, 'repeat'); c.fillRect(0, 0, out.width, out.height);
+    return out;
+  }
+
+  window.Carpet = { wovenFast: wovenFast, render: render, band: band, knotMap: knotMap, drawKnots: drawKnots, PAL: PAL, rng: rng, rosette: rosette, leaf: leaf };
 })();
