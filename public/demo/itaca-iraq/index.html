@@ -19,6 +19,7 @@
   <div class="loader-disc"><img src="images/logo.svg" alt=""></div>
 </div>
 
+<div class="progress" aria-hidden="true"></div>
 <div class="demo-pill" role="note">نموذج تجريبي مقترح، مو الموقع الرسمي لإيتاكا</div>
 
 <header class="hdr" id="hdr">
@@ -42,11 +43,11 @@
 <main id="top">
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="eyebrow reveal">an italian live <i></i> سيراميك إيطالي بالعراق</p>
-        <h1 class="reveal">بيتك يستاهل<br>الأفضل</h1>
+        <h1 class="split">بيتك يستاهل<br>الأفضل</h1>
         <p class="tagbar reveal"><span>تصاميم فنية جديدة بإحساس ملموس</span></p>
         <p class="lead reveal">تصفح موديلات إيتاكا بقياساتها ولمعتها الحقيقية، وشوف كل موديل داخل غرفتك قبل لا تزور المعرض.</p>
         <div class="hero-btns reveal">
@@ -55,9 +56,12 @@
         </div>
       </div>
       <div class="hero-art" id="heroArt">
+        <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="ring" aria-hidden="true"></div>
         <div class="slab-stage" id="slabStage">
           <div class="slab" id="heroSlab">
             <div class="slab-face" id="slabFace"></div>
+            <div class="slab-face slab-next" id="slabNext"></div>
             <div class="slab-sheen"></div>
             <div class="slab-edge"></div>
           </div>
@@ -223,6 +227,7 @@
         <p class="kick reveal">من الفكرة للتركيب</p>
         <h2 class="reveal">أربع خطوات وتختار صح</h2>
       </div>
+      <div class="step-line" aria-hidden="true"><i></i></div>
       <ol class="step-list">
         <li class="reveal"><span>01</span><h3>اختار من الموقع</h3><p>فلتر الكتالوج وحفظ الموديلات اللي عجبتك.</p></li>
         <li class="reveal"><span>02</span><h3>احسب الكمية</h3><p>اكتب المساحة، والحاسبة تطلعلك عدد الكراتين ويا الاحتياط.</p></li>
