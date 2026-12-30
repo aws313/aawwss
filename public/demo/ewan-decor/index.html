@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إيوان للمقاولات والديكور | تصميم داخلي وتنفيذ، بغداد الكرادة</title>
+<meta name="claude:search" content="موقع تعريفي عربي تجريبي لشركة إيوان للمقاولات والديكور (ewan_decor) ببغداد: تصميم داخلي وتنفيذ وتشطيب لدريسنك روم والمكاتب والمعارض وغرف النوم. ثيم بني غامق ونحاسي برتقالي بقوس الإيوان، شاشة افتتاحية يرسم بيها الشعار، ممر أقواس يتحرك ويه السكرول، رسومات غرف ثلاثية الأبعاد، معرض أعمال أفقي، مقارنة رسم وتنفيذ، درس إضاءة تفاعلي، ونموذج حجز يجهز رسالة واتساب.">
+<meta name="description" content="إيوان للمقاولات والديكور: تصميم داخلي وتنفيذ مشاريع سكنية وتجارية، دريسنك روم ومكاتب ومعارض وغرف نوم. بغداد، الكرادة، شارع المسبح. للتواصل 07718555855.">
+<meta name="theme-color" content="#140b08">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Outfit:wght@300;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/config.js"></script>
+<script src="js/iso.js"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="40 50 600 660">
+      <path class="m1" d="M87.5 695V440C87.5 262 210 172 340 100C470 172 591 262 591 440V695" fill="none" stroke="currentColor" stroke-width="61"/>
+      <path class="m2" d="M500 665H210V445C210 335 272 292 340 242C408 292 470 335 470 445V545H210" fill="none" stroke="currentColor" stroke-width="58"/>
+      <path class="m3" d="M300 462V428C300 402 316 384 340 360C364 384 380 402 380 428V462Z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- شاشة البداية: الشعار ينرسم ثم ندخل من القوس -->
+<div id="loader" aria-hidden="true">
+  <div class="ld-glow"></div>
+  <div class="ld-in">
+    <svg class="ld-mark" viewBox="40 50 600 660">
+      <path class="m1" d="M87.5 695V440C87.5 262 210 172 340 100C470 172 591 262 591 440V695" fill="none" stroke="currentColor" stroke-width="61"/>
+      <path class="m2" d="M500 665H210V445C210 335 272 292 340 242C408 292 470 335 470 445V545H210" fill="none" stroke="currentColor" stroke-width="58"/>
+      <path class="m3" d="M300 462V428C300 402 316 384 340 360C364 384 380 402 380 428V462Z" fill="currentColor"/>
+    </svg>
+    <div class="ld-word"><span lang="en">EWAN</span><i></i><span>إيــوان</span></div>
+  </div>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#home" aria-label="إيوان، الرئيسية">
+      <svg class="brand-m"><use href="#mark"/></svg>
+      <span class="brand-w"><b lang="en">EWAN</b><i></i><b>إيــوان</b></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="القائمة">
+      <a href="#services">خدماتنا</a>
+      <a href="#work">أعمالنا</a>
+      <a href="#process">طريقة العمل</a>
+      <a href="#about">من نحن</a>
+      <a href="#contact">تواصل ويانا</a>
+      <a class="btn btn-a menu-cta" href="#book">احجز استشارة</a>
+    </nav>
+    <a class="btn btn-a cta mag" href="#book"><span>احجز استشارة</span></a>
+    <button class="burger" id="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- الواجهة -->
+  <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true"><span class="hg1"></span><span class="hg2"></span></div>
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <span class="kick hi" data-t="hero.kicker"></span>
+        <h1 id="hero-title"></h1>
+        <p class="lead hi" data-t="hero.text"></p>
+        <div class="hero-btns hi">
+          <a class="btn btn-a mag" href="#book"><span>احجز استشارة مجانية</span></a>
+          <a class="btn btn-o" href="#work">شوف أعمالنا</a>
+        </div>
+        <div class="hero-stats hi" id="hero-stats"></div>
+      </div>
+      <div class="hero-vis" id="hero-vis">
+        <svg class="arches" viewBox="0 0 400 520" aria-hidden="true" id="hero-arches"></svg>
+        <div class="arch-photo" id="hero-photo"><img id="hero-img" alt="صالة بتصميم إيوان" decoding="async"></div>
+        <div class="float f1"><b>5</b><span>سنوات من التنفيذ</span></div>
+        <div class="float f2"><b>+100</b><span>مشروع</span></div>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#about" aria-label="انزل للأسفل"><i></i></a>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="mq" id="marquee"></div></div>
+
+  <!-- من نحن -->
+  <section class="about" id="about">
+    <div class="wrap ab-grid">
+      <div class="ab-media rv">
+        <div class="ab-img"><img id="about-img" alt="فريق التصميم يراجع المخططات والخامات" loading="lazy" decoding="async"></div>
+        <svg class="ab-mark"><use href="#mark"/></svg>
+      </div>
+      <div class="ab-txt">
+        <span class="kick rv">من نحن · About</span>
+        <h2 class="split" data-t="about.title"></h2>
+        <p class="lead rv" data-t="about.text"></p>
+        <ul class="points rv" id="about-points"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- الخدمات: بطاقات تتراكب ويه السكرول -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="kick">خدماتنا · Services</span>
+        <h2>أربع مساحات، وبصمة وحدة</h2>
+        <p class="lead">كل رسمة هنا ثلاثية الأبعاد بأسلوب تصاميم إيوان، وتتحرك أول ما توصلها.</p>
+      </div>
+      <div class="stack" id="stack"></div>
+    </div>
+  </section>
+
+  <!-- الأرقام: أقواس تنرسم ويه السكرول، والكتابة بمكان مستقل -->
+  <section class="tunnel" id="tunnel" aria-label="أرقام إيوان">
+    <div class="tn-pin">
+      <div class="wrap tn-grid">
+        <div class="tn-vis" aria-hidden="true">
+          <span class="tn-glow" id="tn-glow"></span>
+          <svg class="tn-svg" id="tn-svg" viewBox="0 0 400 520"></svg>
+        </div>
+        <div class="tn-card">
+          <span class="kick">بالأرقام · Ewan in numbers</span>
+          <div class="tn-txt" id="tn-txt"></div>
+          <div class="tn-dots" id="tn-dots"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- أعمالنا: معرض أفقي -->
+  <section class="work" id="work">
+    <div class="work-pin" id="work-pin">
+      <div class="wrap work-head">
+        <div class="rv"><span class="kick">أعمالنا · Portfolio</span><h2>مساحات تحكي عن أصحابها</h2></div>
+        <div class="work-tools rv">
+          <div class="chips" id="filters" role="group" aria-label="تصنيف المشاريع"></div>
+          <div class="arrows"><button type="button" id="w-prev" aria-label="السابق">&#8250;</button><button type="button" id="w-next" aria-label="التالي">&#8249;</button></div>
+        </div>
+      </div>
+      <div class="track-wrap" id="track-wrap"><div class="track" id="track"></div></div>
+      <p class="wrap demo-note" id="demo-note">الصور والأماكن هنا تجريبية، وتتبدل بصور مشاريع إيوان.</p>
+    </div>
+  </section>
+
+  <!-- من الرسم إلى التنفيذ -->
+  <section class="sketch">
+    <div class="wrap sk-grid">
+      <div class="sk-txt">
+        <span class="kick rv">من الفكرة إلى التسليم · Sketch to Reality</span>
+        <h2 class="split" data-t="sketch.title"></h2>
+        <p class="lead rv" data-t="sketch.text"></p>
+        <a class="btn btn-a mag rv" href="#book"><span>ابدأ مشروعك</span></a>
+      </div>
+      <div class="ba rv" id="ba">
+        <img class="ba-after" id="ba-after" alt="المساحة بعد التنفيذ" loading="lazy" decoding="async">
+        <div class="ba-clip" id="ba-clip"><img id="ba-before" alt="رسم المساحة قبل التنفيذ" loading="lazy" decoding="async"></div>
+        <div class="ba-line" id="ba-line"><span></span></div>
+        <span class="ba-tag t1">الرسم</span><span class="ba-tag t2">التنفيذ</span>
+        <input type="range" id="ba-range" min="0" max="100" value="50" aria-label="اسحب للمقارنة بين الرسم والتنفيذ">
+      </div>
+    </div>
+  </section>
+
+  <!-- درس الإضاءة -->
+  <section class="light" id="light">
+    <div class="wrap lt-grid">
+      <div class="lt-txt">
+        <span class="kick rv">تفاصيل مدروسة · Lighting</span>
+        <h2 class="split" data-t="light.title"></h2>
+        <p class="lead rv" data-t="light.text"></p>
+        <div class="tabs rv" id="lt-tabs" role="tablist" aria-label="نوع المساحة"></div>
+        <div class="toggle rv" role="group" aria-label="مقارنة">
+          <button type="button" class="tg good on" id="lt-good" aria-pressed="true"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>قرار مدروس</span></button>
+          <button type="button" class="tg bad" id="lt-bad" aria-pressed="false"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>خطأ شائع</span></button>
+        </div>
+        <p class="lt-cap" id="lt-cap" aria-live="polite"></p>
+      </div>
+      <div class="lt-card rv" id="lt-card"></div>
+    </div>
+  </section>
+
+  <!-- طريقة العمل -->
+  <section class="process" id="process">
+    <div class="wrap pr-grid">
+      <div class="pr-head">
+        <span class="kick rv">طريقة العمل · Process</span>
+        <h2 class="split">خمس خطوات من المخطط إلى المفتاح</h2>
+        <p class="lead rv">تعرف وين وصل مشروعك بكل مرحلة، وما تبدي أي خطوة قبل ما توافق على اللي قبلها.</p>
+      </div>
+      <ol class="steps" id="steps"><span class="st-line"><i id="st-fill"></i></span></ol>
+    </div>
+  </section>
+
+  <!-- إنستغرام -->
+  <section class="insta">
+    <div class="wrap ig-head rv">
+      <div><span class="kick">من منشوراتنا · Instagram</span><h2>تابع شغلنا أول بأول</h2></div>
+      <a class="btn btn-o" id="ig-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg><span dir="ltr">@ewan_decor</span></a>
+    </div>
+    <div class="ig-row" aria-hidden="true"><div class="ig-mq" id="ig-mq"></div></div>
+  </section>
+
+  <!-- الأسئلة والحجز -->
+  <section class="book" id="book">
+    <div class="wrap book-grid">
+      <div class="book-txt">
+        <span class="kick rv">الحجز · Booking</span>
+        <h2 class="split">احجز استشارتك، والباقي علينا</h2>
+        <p class="lead rv">املأ البيانات وتوصلنا رسالتك جاهزة على واتساب، ونرجعلك لتحديد موعد الزيارة.</p>
+        <div class="faq rv" id="faq"></div>
+      </div>
+      <div class="book-card rv">
+        <form id="book-form" novalidate>
+          <div class="fld"><label for="f-name">الاسم</label><input id="f-name" name="name" autocomplete="name" placeholder="اسمك الكامل"><small>اكتب اسمك</small></div>
+          <div class="fld"><label for="f-phone">رقم الهاتف</label><input id="f-phone" name="tel" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="07xx xxx xxxx"><small>اكتب رقم صحيح</small></div>
+          <div class="fld"><label for="f-service">الخدمة</label><select id="f-service" name="service"></select></div>
+          <div class="fld"><label for="f-place">نوع المكان</label><select id="f-place" name="place"></select></div>
+          <div class="fld"><label for="f-size">المساحة (م²)</label><input id="f-size" name="size" type="number" inputmode="numeric" min="1" placeholder="مثلاً 40"></div>
+          <div class="fld"><label for="f-area">المنطقة</label><input id="f-area" name="area" placeholder="مثلاً الكرادة"></div>
+          <div class="fld full"><label for="f-notes">فكرتك</label><textarea id="f-notes" name="notes" rows="3" placeholder="اكتب فكرتك أو أي تفاصيل تحب نعرفها"></textarea></div>
+          <button class="btn btn-a full" type="submit"><span>جهّز طلب الحجز</span></button>
+        </form>
+        <div id="book-done" class="book-done" hidden tabindex="-1">
+          <svg class="done-m"><use href="#mark"/></svg>
+          <h3>طلبك جاهز</h3>
+          <p>اضغط الزر حتى ترسله لنا على واتساب.</p>
+          <pre id="book-msg"></pre>
+          <a class="btn btn-a full" id="book-send" href="#" target="_blank" rel="noopener"><span>أرسل الطلب على واتساب</span></a>
+          <div class="done-row"><button type="button" class="link" id="book-copy">نسخ الرسالة</button><button type="button" class="link" id="book-again">تعديل الطلب</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- تواصل ويانا -->
+  <section class="contact" id="contact">
+    <div class="wrap ct-grid">
+      <div class="ct-head">
+        <span class="kick rv">تواصل ويانا · Contact</span>
+        <h2 class="split">زورونا بالكرادة</h2>
+        <p class="addr rv"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="address"></span></p>
+        <a class="btn btn-a mag rv" id="map-link" href="#" target="_blank" rel="noopener"><span>افتح موقعنا على خرائط Google</span></a>
+      </div>
+      <div class="ct-cards" id="ct-cards"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-arch" aria-hidden="true"><svg><use href="#mark"/></svg></div>
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="#home" aria-label="إيوان"><svg class="brand-m"><use href="#mark"/></svg><span class="brand-w"><b lang="en">EWAN</b><i></i><b>إيــوان</b></span></a>
+      <p class="foot-p">تصميم داخلي وتنفيذ مشاريع سكنية وتجارية، بصمة مختلفة تميز مساحتك.</p>
+    </div>
+    <nav class="foot-nav" aria-label="روابط"><a href="#services">خدماتنا</a><a href="#work">أعمالنا</a><a href="#process">طريقة العمل</a><a href="#book">الحجز</a><a href="#contact">تواصل ويانا</a></nav>
+    <div class="foot-c" id="foot-c"></div>
+  </div>
+  <div class="wrap foot-b"><span>© <span id="year"></span> إيوان للمقاولات والديكور. جميع الحقوق محفوظة.</span></div>
+</footer>
+
+<p class="demo-pill">نموذج تجريبي مقترح، مو الموقع الرسمي لإيوان</p>
+
+<a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="راسلنا على واتساب"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.2 3 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2.2-1.6-2.6-2.6l.8-1-1-2z"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض المشروع" aria-hidden="true">
+  <button type="button" class="lb-x" id="lb-x" aria-label="إغلاق">&times;</button>
+  <button type="button" class="lb-nav lb-p" id="lb-p" aria-label="السابق">&#8250;</button>
+  <figure class="lb-fig"><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button type="button" class="lb-nav lb-n" id="lb-n" aria-label="التالي">&#8249;</button>
+</div>
+
+<script src="js/main.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
