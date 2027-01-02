@@ -5,21 +5,28 @@ import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import { motion, useInView, AnimatePresence, useAnimation, useMotionValue, useSpring } from 'framer-motion'
 
-// Visual identity projects
+// Finished visual identity projects (brand guideline overviews)
 const identityProjects = [
-  { id: 1, title: 'شعار', category: 'صيدلية  ', color: '#3b82f6', image: '/images/1.webp' },
-  { id: 2, title: 'شعار', category: 'شركة أثاث ', color: '#e8eefc', image: '/images/2.webp' },
-  { id: 3, title: 'شعار', category: 'طب وعناية', color: '#1e3a8a', image: '/images/3.webp' },
-  { id: 4, title: 'شعار', category: 'شركة مظلات ', color: '#3b82f6', image: '/images/4.webp' },
-  { id: 5, title: 'شعار', category: ' شركة حقائب', color: '#e8eefc', image: '/images/5.webp' },
-  { id: 6, title: 'شعار', category: 'سفر وسياحة ', color: '#1e3a8a', image: '/images/6.webp' },
-  { id: 7, title: 'شعار', category: 'شركة صوتيات ', color: '#3b82f6', image: '/images/7.webp' },
-  { id: 8, title: 'شعار', category: 'الطاقة المتجددة', color: '#e8eefc', image: '/images/8.webp' },
-  { id: 9, title: 'شعار', category: 'شركة أبراج', color: '#1e3a8a', image: '/images/9.webp' },
-  { id: 10, title: 'شعار', category: 'أدوات احتياطية', color: '#3b82f6', image: '/images/10.webp' },
-  { id: 11, title: 'شعار ', category: 'شركة تعليمية', color: '#e8eefc', image: '/images/11.webp' },
-  { id: 12, title: 'شعار', category: 'شركة عقارية', color: '#1e3a8a', image: '/images/12.webp' },
+  { id: 1, title: 'عيادة د. حسن', category: 'الأمراض الجلدية والتجميل', color: '#00B8D9', image: '/images/identities/dr-hassan.webp' },
+  { id: 2, title: 'بريم', category: 'تجارة الأثاث المنزلي', color: '#D6BA78', image: '/images/identities/breem.webp' },
+  { id: 3, title: 'صيدلية فينيكس', category: 'صيدلية', color: '#0AD6E3', image: '/images/identities/phoenix.webp' },
+  { id: 4, title: 'مملكة الهيبة', category: 'السفر والسياحة', color: '#4820C3', image: '/images/identities/aheba.webp' },
+  { id: 5, title: 'هدى شيك', category: 'حقائب نسائية', color: '#A94699', image: '/images/identities/huda-chic.webp' },
+  { id: 6, title: 'الإخلاص', category: 'المظلات الثابتة والمتحركة', color: '#F6A032', image: '/images/identities/al-ikhlas.webp' },
+  { id: 7, title: 'أبراج دار العمران', category: 'تسويق الأبراج السكنية', color: '#0C9DB3', image: '/images/identities/dar-al-omran.webp' },
+  { id: 8, title: 'البشير', category: 'الطاقة الشمسية', color: '#8CC83C', image: '/images/identities/al-basheer.webp' },
+  { id: 9, title: 'أمجد الساعدي', category: 'صوتيات السيارات', color: '#F6B921', image: '/images/identities/amjad-al-saadi.webp' },
+  { id: 10, title: 'أكنان', category: 'البناء والتطوير العقاري', color: '#DC0507', image: '/images/identities/aknan.webp' },
+  { id: 11, title: 'مركز ازدهار', category: 'الدورات والتدريب', color: '#5279BD', image: '/images/identities/izdihar.webp' },
+  { id: 12, title: 'العامر', category: 'الأدوات الاحتياطية', color: '#D6A630', image: '/images/identities/alamer.webp' },
 ]
+
+// The overview images are 1920 x 1452
+const SHEET_RATIO = 1920 / 1452
+
+// Width of the expanded view: fits the screen with room for the caption below
+const expandedWidth = () =>
+  Math.min(window.innerWidth * 0.92, 1200, (window.innerHeight - 260) * SHEET_RATIO)
 
 
 // Position of the tapped logo, relative to the viewport centre, and its scale
@@ -29,14 +36,14 @@ const originProps = (o: Origin) => ({ x: o.dx, y: o.dy, scale: o.scale, opacity:
 const openProps = { x: 0, y: 0, scale: 1, opacity: 1, rotate: 0 }
 
 // Cylinder carousel styles: cards sit on a ring that turns backward.
-// Hovering the ring pauses it so a logo can be inspected.
+// Each tile holds one finished identity; a tap opens it larger.
 const gridStyles = `
   .identity-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
     width: 100%;
-    max-width: 340px;
+    max-width: 1100px;
     margin: 0 auto;
     perspective: 1400px;
   }
@@ -48,9 +55,12 @@ const gridStyles = `
     0%, 100% { transform: rotateY(-5deg) rotateX(2deg) translateY(0); }
     50% { transform: rotateY(5deg) rotateX(-2deg) translateY(-6px); }
   }
+  @media (min-width: 900px) {
+    .identity-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  }
   .identity-tile {
     position: relative;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 1920 / 1452;
     border-radius: 1.4rem;
     cursor: pointer;
     transform-style: preserve-3d;
@@ -93,8 +103,8 @@ function IdentityTile({
     const r = el.getBoundingClientRect()
     const x = (e.clientX - r.left) / r.width - 0.5
     const y = (e.clientY - r.top) / r.height - 0.5
-    ry.set(x * 22)
-    rx.set(-y * 22)
+    ry.set(x * 8)
+    rx.set(-y * 8)
   }
   const onLeave = () => {
     rx.set(0)
@@ -122,14 +132,18 @@ function IdentityTile({
             {project.image && (
               <Image
                 src={project.image}
-                alt={project.title}
+                alt={`الهوية البصرية لـ ${project.title}`}
                 fill
-                sizes="(min-width: 768px) 260px, 33vw"
-                className="object-contain p-3 md:p-5"
+                sizes="(min-width: 900px) 360px, 50vw"
+                className="object-cover"
               />
             )}
           </div>
         </motion.div>
+        <div className="mt-3 text-center">
+          <p className="text-sm md:text-base font-semibold text-foreground">{project.title}</p>
+          <p className="text-xs text-muted-foreground">{project.category}</p>
+        </div>
       </div>
     </motion.div>
   )
@@ -154,7 +168,7 @@ export function SpiralGallery() {
   // Open the expanded view growing out of the tapped logo
   const openFrom = (id: number, el: HTMLElement) => {
     const r = el.getBoundingClientRect()
-    const target = window.innerWidth >= 768 ? 340 : 240
+    const target = expandedWidth()
     pendingOpen.current = true
     setSwapDir(1)
     setOrigin({
@@ -221,7 +235,7 @@ export function SpiralGallery() {
         transition={{ duration: 0.8 }}
       >
         <h2 className="font-alex text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground">
-          الشعارات
+          الهويات البصرية المنجزة
         </h2>
       </motion.div>
 
@@ -265,7 +279,11 @@ export function SpiralGallery() {
             </button>
 
             <div
-              className="relative w-60 h-60 md:w-[340px] md:h-[340px]"
+              className="relative"
+              style={{
+                width: 'min(92vw, 1200px, calc((100vh - 260px) * 1.3223))',
+                aspectRatio: '1920 / 1452',
+              }}
               onClick={(e) => e.stopPropagation()}
             >
               {/* Expanded logo card */}
@@ -288,10 +306,10 @@ export function SpiralGallery() {
                   >
                     <Image
                       src={selected.image}
-                      alt={selected.title}
+                      alt={`الهوية البصرية لـ ${selected.title}`}
                       fill
-                      sizes="340px"
-                      className="object-contain p-8"
+                      sizes="(min-width: 1300px) 1200px, 92vw"
+                      className="object-contain"
                     />
                   </motion.div>
                 </AnimatePresence>
@@ -299,7 +317,7 @@ export function SpiralGallery() {
 
               {/* Caption and neighbours sit below the card */}
               <motion.div
-                className="absolute top-full mt-8 inset-x-0 flex flex-col items-center gap-5"
+                className="absolute top-full mt-4 inset-x-0 flex flex-col items-center gap-3"
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.4 }}
@@ -315,14 +333,14 @@ export function SpiralGallery() {
                       <motion.button
                         key={p.id}
                         type="button"
-                        aria-label={`عرض ${p.category}`}
+                        aria-label={`عرض هوية ${p.title}`}
                         onClick={(e) => { e.stopPropagation(); goTo(p.id, i === 0 ? -1 : 1) }}
                         whileHover={{ scale: 1.08, opacity: 1 }}
                         whileTap={{ scale: 0.95 }}
-                        className="relative w-16 h-16 md:w-24 md:h-24 rounded-xl overflow-hidden bg-background/60 opacity-70"
+                        className="relative w-20 h-[60px] md:w-28 md:h-[85px] rounded-xl overflow-hidden bg-background/60 opacity-70"
                         style={{ border: `2px solid ${p.color}66` }}
                       >
-                        <Image src={p.image} alt={p.title} fill sizes="96px" className="object-contain p-2" />
+                        <Image src={p.image} alt={`الهوية البصرية لـ ${p.title}`} fill sizes="112px" className="object-cover" />
                       </motion.button>
                     ) : null
                   )}
@@ -330,7 +348,7 @@ export function SpiralGallery() {
               </motion.div>
             </div>
 
-            <p className="fixed bottom-6 text-muted-foreground text-xs">انقر خارج الشعار أو اضغط Esc للإغلاق</p>
+            <p className="fixed bottom-6 text-muted-foreground text-xs">انقر خارج الصورة أو اضغط Esc للإغلاق</p>
           </motion.div>
         )}
       </AnimatePresence>, document.body)}

@@ -6,7 +6,7 @@ import { Menu, X } from 'lucide-react'
 
 const navItems = [
   { name: 'عنِّي', href: '#about' },
-  { name: 'الهويات', href: '#identities' },
+  { name: 'الهويات البصرية المنجزة', href: '#identities' },
   { name: 'السوشيال ميديا', href: '#posts' },
   { name: 'المطبوعات', href: '#print' },
   { name: 'الفيديوهات', href: '#videos' },
